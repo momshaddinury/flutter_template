@@ -58,7 +58,8 @@ Exceptions: when the rule does not apply, if ever.
 - **Enforced by:** one or more of the following, separated by commas.
   - `review`: a person or review agent checks it.
   - `flutter_guardian/<rule>`: a rule in `packages/flutter_guardian`.
-  - `dart/<lint>`: a Dart analyzer lint.
+  - `dart/<lint>`: a Dart analyzer lint, enabled under `linter: rules:` in
+    `analysis_options.yaml`.
   - `test/<path>`: a test file that fails when the rule is broken.
   - `tool/check`: the repository gate.
 
@@ -100,6 +101,11 @@ dart run tool/guide_lint.dart --fix  # also rewrite the summary below
 It fails on a malformed guideline, a duplicate id, a broken relative link, an
 `Enforced by` that names a check that does not exist, a stale summary, or a
 committed agent file from the list above.
+
+For `dart/<lint>` it only checks that the lint is enabled. Whether the name is
+a real lint is the analyzer's job: `dart analyze --fatal-warnings` reports an
+unknown name as `undefined_lint`. Run both until the repository gate runs them
+together.
 
 ## Summary of all guidelines
 
