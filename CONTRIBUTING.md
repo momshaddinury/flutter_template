@@ -2,6 +2,8 @@
 
 Thanks for helping. This template is opinionated on purpose: every rule exists so that apps built from it stay consistent as they grow. Contributions that keep it that way are very welcome.
 
+Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Before you start
 
 - **Small fixes** (typos, broken docs, obvious bugs): open a PR directly.
@@ -122,6 +124,8 @@ Open an issue with:
 - Platform (Android / iOS / web) and device or emulator
 - Steps to reproduce, what you expected, and what happened
 - Logs or a stack trace if there is one
+
+Found a security issue? Don't open an issue. Follow [SECURITY.md](SECURITY.md) to report it privately.
 
 ## AI-assisted contributions
 

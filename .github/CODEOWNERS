@@ -1,0 +1,5 @@
+# Code owners are requested for review automatically on every pull request.
+# Order matters: the last matching pattern wins.
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+* @momshaddinury
