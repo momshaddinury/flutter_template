@@ -1,0 +1,49 @@
+# Checks that the PR title follows Conventional Commits as described in
+# CONTRIBUTING.md. PRs are squash-merged, so the title becomes the commit
+# message on the default branch.
+name: PR title
+
+on:
+  # WHY: pull_request_target runs this workflow from the base branch, so it
+  # also works for PRs from forks. It never checks out the PR's code.
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: read
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  conventional-commit:
+    name: Conventional Commits
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # Keep in sync with "Commit with Conventional Commits" in CONTRIBUTING.md.
+          types: |
+            feat
+            fix
+            refactor
+            perf
+            test
+            docs
+            build
+            ci
+            chore
+          requireScope: false
+          # The default header pattern needs `type(scope): ` with no space
+          # before the scope, so `fix (router): ...` fails here.
+          # Summary: starts lowercase, no full stop, 72 characters max.
+          subjectPattern: ^(?![A-Z])(?=.{1,72}$).*[^.]$
+          subjectPatternError: |
+            The summary "{subject}" in "{title}" doesn't match CONTRIBUTING.md.
+            Start it with a lowercase letter, leave off the full stop, and keep it to 72 characters.
+            Example: fix(router): keep the splash gate open after sign-in
+          wip: true

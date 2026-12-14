@@ -1,0 +1,40 @@
+# Dependabot opens weekly update PRs for pub packages and GitHub Actions.
+# Commit messages follow CONTRIBUTING.md: `build(deps): ...` for pub,
+# `ci(deps): ...` for Actions, so the PR title check passes unchanged.
+version: 2
+
+updates:
+  - package-ecosystem: pub
+    # WHY: flutter_guardian is a separate package with its own lockfile
+    # and analyzer constraints, so it is updated on its own.
+    directories:
+      - "/"
+      - "/packages/flutter_guardian"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: build
+      prefix-development: build
+      include: scope
+    groups:
+      # One PR for all minor and patch bumps; majors stay separate so each
+      # breaking change is reviewed on its own.
+      pub-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      github-actions:
+        patterns:
+          - "*"
