@@ -18,6 +18,8 @@ App-specific screens and demo features belong in an `example/*` branch, not the 
 
 Prerequisites are listed in the [README](README.md#prerequisites).
 
+[Fork the repository](https://github.com/momshaddinury/flutter_template/fork) on GitHub, then clone your fork:
+
 ```sh
 git clone https://github.com/<your-username>/flutter_template.git
 cd flutter_template
@@ -62,7 +64,7 @@ Examples: `feat/42-biometric-login`, `fix/61-failure-message-callsite`, `docs/ro
 - **summary**: imperative, lowercase, no full stop, 72 characters max
 - No space between type and scope: `fix(router):`, not `fix (router):`
 
-Explain *why* in the commit body when it isn't obvious. Commit generated files (`*.g.dart`, `*.mapper.dart`, and similar) together with the source change that produced them.
+Explain *why* in the commit body when it isn't obvious. Don't commit generated files (`*.g.dart`, `*.mapper.dart`, `*.freezed.dart`, `*.gen.dart`). They're gitignored and rebuilt with `dart run build_runner build --delete-conflicting-outputs`.
 
 ### 3. Keep it green
 
@@ -84,9 +86,17 @@ git rebase upstream/template/layered-clean-architecture
 git push --force-with-lease
 ```
 
+The `--force-with-lease` push is for a branch you have already pushed. The first push is covered in step 5.
+
 Please don't merge the upstream branch into yours.
 
 ### 5. Open the pull request
+
+Push your branch to your fork. The first time, set your fork as its upstream:
+
+```sh
+git push -u origin HEAD
+```
 
 - Target `template/layered-clean-architecture`.
 - Title in commit format; it becomes the squash commit message.
