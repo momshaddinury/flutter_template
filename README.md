@@ -19,6 +19,12 @@ A comprehensive, scalable foundation for building maintainable Flutter applicati
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/momshaddinury/flutter_template?utm_source=oss&utm_medium=github&utm_campaign=momshaddinury%2Fflutter_template&labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews)
 
+## Branches
+
+- `template/layered-clean-architecture` is the default branch and the only maintained template.
+- `template/modular-layered-clean-architecture` is a package-per-layer variant. It is frozen as of April 2025 and is not maintained, so it lags behind the default branch.
+- `example/*` branches show worked examples built on the template.
+
 ## Quick Start
 
 ### Prerequisites
