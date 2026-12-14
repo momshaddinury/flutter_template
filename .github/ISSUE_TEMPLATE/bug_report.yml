@@ -1,6 +1,5 @@
 name: Bug report
 description: Something in the template is broken or behaves unexpectedly.
-title: "fix: "
 labels: ["bug"]
 body:
   - type: markdown

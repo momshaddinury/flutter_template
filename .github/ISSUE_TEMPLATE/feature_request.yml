@@ -1,6 +1,5 @@
 name: Feature request
 description: Propose a new feature, dependency or change to the template's conventions.
-title: "feat: "
 labels: ["enhancement"]
 body:
   - type: markdown
