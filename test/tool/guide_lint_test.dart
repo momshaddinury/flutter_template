@@ -52,7 +52,7 @@ void main() {
     _write(
       root,
       'docs/guide/architecture.md',
-      '### DO keep layers apart. {#arch-layers}\n\nWhy it matters.\n',
+      '<a id="arch-layers"></a>\n### DO keep layers apart.\n\nWhy it matters.\n',
     );
 
     expect(lint(), [contains('"Status: <status>')]);
@@ -141,6 +141,89 @@ void main() {
     expect(problems, contains(contains('"#nope" does not exist')));
   });
 
+  test('rejects a guideline heading without its id line', () {
+    _write(
+      root,
+      'docs/guide/architecture.md',
+      '### DO keep layers apart.\n\n'
+          'Status: adopted · Enforced by: review · Source: #68\n',
+    );
+
+    expect(lint(), [contains('the line before a guideline heading')]);
+  });
+
+  test('requires tool/check.dart for tool/check', () {
+    _write(
+      root,
+      'docs/guide/architecture.md',
+      _guideline(enforcedBy: 'tool/check'),
+    );
+
+    expect(lint(fix: true), [contains('tool/check.dart does not exist')]);
+
+    _write(root, 'tool/check.dart', '');
+    expect(lint(), isEmpty);
+  });
+
+  test('accepts only Dart lints listed in analysis_options.yaml', () {
+    _write(
+      root,
+      'analysis_options.yaml',
+      'include: package:flutter_lints/flutter.yaml\n\nlinter:\n  rules:\n'
+          '    - prefer_single_quotes\n    avoid_print: true\n',
+    );
+    _write(
+      root,
+      'docs/guide/architecture.md',
+      _guideline(id: 'arch-a', enforcedBy: 'dart/prefer_single_quotes') +
+          _guideline(id: 'arch-b', enforcedBy: 'dart/avoid_print') +
+          _guideline(id: 'arch-c', enforcedBy: 'dart/no_such_lint'),
+    );
+
+    expect(lint(fix: true), [contains('Dart lint "no_such_lint" is not')]);
+  });
+
+  test('checks titled, reference and root-relative links', () {
+    _write(root, 'README.md', '# Root\n');
+    _write(
+      root,
+      'docs/guide/architecture.md',
+      '## Links\n\n[a](/README.md) [b](lessons.md "Lessons") '
+          '[c](gone.md "Gone")\n\n[d]: missing.md\n',
+    );
+
+    final problems = lint();
+
+    expect(problems, hasLength(2));
+    expect(problems, contains(contains('"gone.md" does not exist')));
+    expect(problems, contains(contains('"missing.md" does not exist')));
+  });
+
+  test('matches GitHub heading anchors and guideline ids', () {
+    _write(
+      root,
+      'docs/guide/architecture.md',
+      '## Examples\n\n## Examples\n\n## Café\n\n'
+          '[a](#examples-1) [b](#café) [c](#arch-layer-imports) '
+          '[d](#examples-2)\n\n${_guideline()}',
+    );
+
+    expect(lint(fix: true), [contains('"#examples-2" does not exist')]);
+  });
+
+  test('treats a fence indented four spaces as code, not a fence', () {
+    _write(
+      root,
+      'docs/guide/architecture.md',
+      '## Code\n\n    ```\n\n${_guideline()}',
+    );
+
+    lint(fix: true);
+    final linter = GuideLinter(root, trackedFiles: const [])..run();
+
+    expect(linter.guidelines, hasLength(1));
+  });
+
   test('rejects committed agent files other than AGENTS.md and skills', () {
     final problems = lint(
       tracked: [
@@ -177,6 +260,7 @@ String _guideline({
   String status = 'enforced',
   String enforcedBy = 'flutter_guardian/invalid_layer_import',
 }) =>
-    "### DON'T import across layers. {#$id}\n\n"
+    '<a id="$id"></a>\n'
+    "### DON'T import across layers.\n\n"
     'Status: $status · Enforced by: $enforcedBy · Source: #68\n\n'
     'Why.\n\n';

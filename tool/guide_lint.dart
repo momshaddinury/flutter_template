@@ -11,7 +11,15 @@ import 'dart:io';
 Future<void> main(List<String> args) async {
   final fix = args.contains('--fix');
   final root = Directory.current;
-  final linter = GuideLinter(root, trackedFiles: await _gitTrackedFiles());
+  final tracked = await _gitTrackedFiles();
+  if (tracked == null) {
+    stdout.writeln(
+      'guide_lint: FAIL (git ls-files failed; run from a checkout)',
+    );
+    exitCode = 1;
+    return;
+  }
+  final linter = GuideLinter(root, trackedFiles: tracked);
   final problems = linter.run(fix: fix);
   for (final problem in problems) {
     stdout.writeln('guide_lint: $problem');
@@ -24,12 +32,15 @@ Future<void> main(List<String> args) async {
   }
 }
 
-Future<List<String>> _gitTrackedFiles() async {
-  final result = await Process.run('git', ['ls-files']);
-  if (result.exitCode != 0) return const [];
+/// Committed paths, or null when git cannot list them.
+///
+/// `-z` keeps paths verbatim; without it git quotes unusual names.
+Future<List<String>?> _gitTrackedFiles() async {
+  final result = await Process.run('git', ['ls-files', '-z']);
+  if (result.exitCode != 0) return null;
   return (result.stdout as String)
-      .split('\n')
-      .where((line) => line.isNotEmpty)
+      .split('\x00')
+      .where((path) => path.isNotEmpty)
       .toList();
 }
 
@@ -103,13 +114,19 @@ class GuideLinter {
 
   static final _headingPattern = RegExp(r'^### (.*)$');
   static final _guidelinePattern = RegExp(
-    r"^(DO|DON'T|PREFER|AVOID|CONSIDER) (.+?) \{#([^}]*)\}$",
+    r"^(DO|DON'T|PREFER|AVOID|CONSIDER) (.+)$",
   );
+  static final _anchorPattern = RegExp(r'^<a id="([^"]*)"></a>$');
   static final _idPattern = RegExp(r'^[a-z0-9]+(-[a-z0-9]+)+$');
   static final _metaPattern = RegExp(
     r'^Status: (\S+) · Enforced by: (.+?) · Source: (.+)$',
   );
-  static final _linkPattern = RegExp(r'\]\(([^)\s]+)\)');
+  static final _linkPattern = RegExp(
+    r'\]\(\s*<?([^)\s>]+)>?(\s+"[^"]*")?\s*\)',
+  );
+  static final _referencePattern = RegExp(
+    r'^\s{0,3}\[[^\]]+\]:\s*<?(\S+?)>?(\s|$)',
+  );
   static final _lintCodePattern = RegExp(r"LintCode\(\s*'([a-z0-9_]+)'");
 
   Directory get _guideDir => Directory(_join(root.path, 'docs/guide'));
@@ -163,7 +180,15 @@ class GuideLinter {
       if (match == null) {
         _problems.add(
           '$where: a ### heading must be a guideline: '
-          '"### <${guidelineKeywords.join('|')}> <rule>. {#area-id}"',
+          '"### <${guidelineKeywords.join('|')}> <rule>."',
+        );
+        continue;
+      }
+      final anchor = i == 0 ? null : _anchorPattern.firstMatch(lines[i - 1]);
+      if (anchor == null) {
+        _problems.add(
+          '$where: the line before a guideline heading must be its id: '
+          '<a id="area-rule-name"></a>',
         );
         continue;
       }
@@ -182,7 +207,7 @@ class GuideLinter {
           line: i + 1,
           keyword: match.group(1)!,
           title: match.group(2)!,
-          id: match.group(3)!,
+          id: anchor.group(1)!,
           status: metaMatch.group(1)!,
           enforcedBy: metaMatch
               .group(2)!
@@ -254,7 +279,12 @@ class GuideLinter {
   }
 
   String? _checkProblem(String check, Set<String> guardianRules) {
-    if (check == 'review' || check == 'tool/check') return null;
+    if (check == 'review') return null;
+    if (check == 'tool/check') {
+      return File(_join(root.path, 'tool/check.dart')).existsSync()
+          ? null
+          : 'tool/check.dart does not exist';
+    }
     if (check.startsWith('flutter_guardian/')) {
       final rule = check.substring('flutter_guardian/'.length);
       return guardianRules.contains(rule)
@@ -263,9 +293,10 @@ class GuideLinter {
     }
     if (check.startsWith('dart/')) {
       final lint = check.substring('dart/'.length);
-      return RegExp(r'^[a-z0-9_]+$').hasMatch(lint)
+      return _enabledDartLints().contains(lint)
           ? null
-          : '"$check" is not a Dart lint name';
+          : 'Dart lint "$lint" is not listed under linter: rules: in '
+                'analysis_options.yaml';
     }
     if (check.startsWith('test/')) {
       return File(_join(root.path, check)).existsSync()
@@ -274,6 +305,39 @@ class GuideLinter {
     }
     return '"$check" must be review, tool/check, flutter_guardian/<rule>, '
         'dart/<lint> or test/<path>';
+  }
+
+  /// Lints listed under `linter: rules:` in analysis_options.yaml.
+  ///
+  /// Only explicitly listed lints count, because a lint that is only
+  /// inherited from an included set can be turned off without a trace.
+  Set<String> _enabledDartLints() {
+    final file = File(_join(root.path, 'analysis_options.yaml'));
+    if (!file.existsSync()) return const {};
+    final lints = <String>{};
+    var inLinter = false;
+    var inRules = false;
+    for (final line in file.readAsLinesSync()) {
+      if (line.trim().isEmpty || line.trimLeft().startsWith('#')) continue;
+      final indent = line.length - line.trimLeft().length;
+      if (indent == 0) {
+        inLinter = line.startsWith('linter:');
+        inRules = false;
+        continue;
+      }
+      if (!inLinter) continue;
+      final trimmed = line.trim();
+      if (trimmed == 'rules:') {
+        inRules = true;
+        continue;
+      }
+      if (!inRules) continue;
+      final item = RegExp(r'^-\s*([a-z0-9_]+)').firstMatch(trimmed);
+      final entry = RegExp(r'^([a-z0-9_]+):\s*true').firstMatch(trimmed);
+      final name = (item ?? entry)?.group(1);
+      if (name != null) lints.add(name);
+    }
+    return lints;
   }
 
   Set<String> _guardianRuleNames() {
@@ -297,8 +361,12 @@ class GuideLinter {
     final fence = _Fence();
     for (var i = 0; i < lines.length; i++) {
       if (fence.skip(lines[i])) continue;
-      for (final match in _linkPattern.allMatches(lines[i])) {
-        final problem = _linkProblem(file, match.group(1)!);
+      final targets = [
+        for (final match in _linkPattern.allMatches(lines[i])) match.group(1)!,
+        ?_referencePattern.firstMatch(lines[i])?.group(1),
+      ];
+      for (final target in targets) {
+        final problem = _linkProblem(file, target);
         if (problem != null) {
           _problems.add('docs/guide/$name:${i + 1}: $problem');
         }
@@ -311,28 +379,42 @@ class GuideLinter {
     final hash = target.indexOf('#');
     final path = hash == -1 ? target : target.substring(0, hash);
     final anchor = hash == -1 ? null : target.substring(hash + 1);
-    final targetFile = path.isEmpty
+    final decoded = _decode(path);
+    final targetFile = decoded.isEmpty
         ? from
-        : File(_join(from.parent.path, path));
+        : decoded.startsWith('/')
+        ? File(_join(root.path, decoded.substring(1)))
+        : File(_join(from.parent.path, decoded));
     if (!targetFile.existsSync() && !Directory(targetFile.path).existsSync()) {
       return 'link target "$path" does not exist';
     }
     if (anchor == null || !targetFile.path.endsWith('.md')) return null;
     if (!targetFile.existsSync()) return null;
-    if (_anchors(targetFile).contains(anchor)) return null;
+    if (_anchors(targetFile).contains(_decode(anchor))) {
+      return null;
+    }
     return 'link anchor "#$anchor" does not exist in '
         '${_basename(targetFile.path)}';
   }
 
+  /// The fragments a link into [file] may use: explicit `<a id>` anchors
+  /// and the anchors GitHub generates for headings, with its `-1`, `-2`
+  /// suffixes for repeated headings.
   Set<String> _anchors(File file) {
     final anchors = <String>{};
+    final slugCounts = <String, int>{};
     final fence = _Fence();
     for (final line in file.readAsLinesSync()) {
-      if (fence.skip(line) || !line.startsWith('#')) continue;
-      final text = line.replaceFirst(RegExp(r'^#+\s*'), '');
-      final explicit = RegExp(r'\{#([^}]*)\}\s*$').firstMatch(text);
+      if (fence.skip(line)) continue;
+      final explicit = _anchorPattern.firstMatch(line.trim());
       if (explicit != null) anchors.add(explicit.group(1)!);
-      anchors.add(_slug(text.replaceFirst(RegExp(r'\s*\{#[^}]*\}\s*$'), '')));
+      final heading = RegExp(r'^ {0,3}#{1,6}\s+(.*?)\s*#*\s*$')
+          .firstMatch(line);
+      if (heading == null) continue;
+      final slug = _slug(heading.group(1)!);
+      final count = slugCounts[slug] ?? 0;
+      slugCounts[slug] = count + 1;
+      anchors.add(count == 0 ? slug : '$slug-$count');
     }
     return anchors;
   }
@@ -423,7 +505,7 @@ class _Fence {
 
   /// Whether [line] is a fence line or inside a fenced block.
   bool skip(String line) {
-    final match = RegExp(r'^\s*(`{3,}|~{3,})(.*)$').firstMatch(line);
+    final match = RegExp(r'^ {0,3}(`{3,}|~{3,})(.*)$').firstMatch(line);
     final open = _open;
     if (open == null) {
       if (match == null) return false;
@@ -444,8 +526,18 @@ String _basename(String path) => path.replaceAll(r'\', '/').split('/').last;
 
 String _join(String a, String b) => a.endsWith('/') ? '$a$b' : '$a/$b';
 
+/// Decodes %-escapes in a link, leaving text that has none as it is.
+String _decode(String text) {
+  if (!text.contains('%')) return text;
+  try {
+    return Uri.decodeComponent(text);
+  } on ArgumentError {
+    return text;
+  }
+}
+
 /// The anchor GitHub generates for a Markdown heading.
 String _slug(String heading) => heading
     .toLowerCase()
-    .replaceAll(RegExp(r'[^a-z0-9 _-]'), '')
+    .replaceAll(RegExp(r'[^\p{L}\p{N}\p{M} _-]', unicode: true), '')
     .replaceAll(' ', '-');

@@ -26,10 +26,11 @@ Dart's; the last column says how this repository aims to enforce each kind.
 
 Guidelines live in one file per area, for example `architecture.md` or
 `riverpod.md`. Within an area file, `##` headings group guidelines and every
-`###` heading is a guideline:
+`###` heading is a guideline, with its id on the line above it:
 
 ````markdown
-### DON'T import another feature's presentation code. {#arch-no-cross-feature}
+<a id="arch-no-cross-feature"></a>
+### DON'T import another feature's presentation code.
 
 Status: enforced · Enforced by: flutter_guardian/cross_feature_import · Source: #68
 
@@ -46,10 +47,11 @@ One or two sentences on why the rule exists.
 Exceptions: when the rule does not apply, if ever.
 ````
 
-- **Heading:** the keyword, the rule in one sentence, then a stable id in
-  `{#...}`. The id is lowercase words joined by `-`, starts with a short area
-  prefix, and never changes once merged, because lint messages and reviews cite
-  it.
+- **Id:** the line above the heading, `<a id="..."></a>`, gives the guideline
+  a stable link target. The id is lowercase words joined by `-` and starts with
+  a short area prefix. It never changes once merged, because lint messages and
+  reviews cite it, even when the heading's wording changes.
+- **Heading:** the keyword, then the rule in one sentence.
 - **Status:** `proposed` (open for discussion), `adopted` (follow it; checked
   in review), `enforced` (a machine checks it) or `retired` (kept for history;
   ignore it).
