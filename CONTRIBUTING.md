@@ -39,6 +39,7 @@ dart run build_runner build --delete-conflicting-outputs
 | [docs/network.md](docs/network.md) | Repositories, services, interceptors, failures |
 | [docs/router.md](docs/router.md) | Routes and the gate model |
 | [docs/adr/](docs/adr/) | Why the big decisions were made |
+| [docs/guide/](docs/guide/README.md) | The engineering guide: rules in DO / DON'T / PREFER / AVOID / CONSIDER form, and how they are enforced |
 
 If your change contradicts one of these docs, either change your approach or propose changing the doc in the same PR. Decisions that change a convention get a new ADR.
 
