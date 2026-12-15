@@ -101,5 +101,9 @@
     "retry": "Try again",
     "signInAgain": "Sign in again",
     "appTitle": "Flutter Template",
-    "somethingWentWrong": "Something went wrong."
+    "somethingWentWrong": "Something went wrong.",
+    "products": "Products",
+    "searchProducts": "Search products",
+    "noProductsFound": "No products found.",
+    "productsEndOfList": "You've seen every product."
 }

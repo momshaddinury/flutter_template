@@ -36,6 +36,7 @@ dart run build_runner build --delete-conflicting-outputs
 | [docs/dependency_injection.md](docs/dependency_injection.md) | Provider registration and lifetimes |
 | [docs/network.md](docs/network.md) | Repositories, services, interceptors, failures |
 | [docs/router.md](docs/router.md) | Routes and the gate model |
+| [docs/pagination.md](docs/pagination.md) | Paginated lists and key strategies |
 | [docs/adr/](docs/adr/) | Why the big decisions were made |
 
 If your change contradicts one of these docs, either change your approach or propose changing the doc in the same PR. Decisions that change a convention get a new ADR.

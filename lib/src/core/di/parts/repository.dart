@@ -22,3 +22,11 @@ RouterRepository routerRepository(Ref ref) {
 LocaleRepository localeRepository(Ref ref) {
   return LocaleRepositoryImpl(ref.watch(cacheServiceProvider));
 }
+
+@Riverpod(keepAlive: true)
+ProductRepository productRepository(Ref ref) {
+  return ProductRepositoryImpl(
+    remote: ref.watch(restClientServiceProvider),
+    crashReporter: ref.watch(crashReporterProvider),
+  );
+}

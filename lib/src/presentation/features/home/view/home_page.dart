@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/localization.dart';
 import '../../../../domain/failures/business_failure.dart';
 import '../../../core/application_state/logout_provider/logout_provider.dart';
 import '../../../core/failure/business_failure_ui_mapper.dart';
+import '../../../core/router/routes.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/loading_indicator.dart';
 
@@ -54,6 +56,11 @@ class _HomePageState extends ConsumerState<HomePage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(context.locale.home),
+            Gap(context.dimensions.space.s16),
+            OutlinedButton(
+              onPressed: () => context.pushNamed(Routes.products.name),
+              child: Text(context.locale.products),
+            ),
             Gap(context.dimensions.space.s16),
             FilledButton(
               onPressed: () {

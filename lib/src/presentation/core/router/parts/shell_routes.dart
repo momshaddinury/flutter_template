@@ -14,6 +14,17 @@ StatefulShellRoute _shellRoutes(Ref ref) {
             pageBuilder: (context, state) {
               return const MaterialPage(child: HomePage());
             },
+            routes: [
+              GoRoute(
+                path: Routes.products.path,
+                name: Routes.products.name,
+                // Above the shell: the example owns the whole screen and
+                // gets its own app bar with a back button.
+                parentNavigatorKey: _rootNavigatorKey,
+                pageBuilder: (context, state) =>
+                    const MaterialPage(child: ProductsPage()),
+              ),
+            ],
           ),
         ],
       ),

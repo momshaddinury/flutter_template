@@ -19,6 +19,7 @@ enum Routes {
   resetPasswordSuccess('reset-password-success'),
 
   home('/home'),
+  products('products'),
   profile('/profile');
 
   const Routes(this.path);

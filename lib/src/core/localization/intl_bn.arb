@@ -101,5 +101,9 @@
     "retry": "আবার চেষ্টা করুন",
     "signInAgain": "আবার সাইন ইন করুন",
     "appTitle": "ফ্লাটার টেমপ্লেট",
-    "somethingWentWrong": "কিছু একটা ভুল হয়েছে।"
+    "somethingWentWrong": "কিছু একটা ভুল হয়েছে।",
+    "products": "পণ্য",
+    "searchProducts": "পণ্য খুঁজুন",
+    "noProductsFound": "কোনো পণ্য পাওয়া যায়নি।",
+    "productsEndOfList": "আপনি সব পণ্য দেখে ফেলেছেন।"
 }

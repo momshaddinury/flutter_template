@@ -101,5 +101,9 @@
     "retry": "إعادة المحاولة",
     "signInAgain": "تسجيل الدخول مرة أخرى",
     "appTitle": "قالب فلاتر",
-    "somethingWentWrong": "حدث خطأ ما."
+    "somethingWentWrong": "حدث خطأ ما.",
+    "products": "المنتجات",
+    "searchProducts": "ابحث عن المنتجات",
+    "noProductsFound": "لم يتم العثور على منتجات.",
+    "productsEndOfList": "لقد شاهدت جميع المنتجات."
 }
