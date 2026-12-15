@@ -340,6 +340,7 @@ flutter_gen:
 
 ### Available Documentation
 - **[Dependency Injection](docs/dependency_injection.md)**: DI system documentation
+- **[Pagination](docs/pagination.md)**: Paginated lists, key strategies, and the products example
 
 ### Code Documentation
 - **Inline Comments**: Comprehensive code documentation

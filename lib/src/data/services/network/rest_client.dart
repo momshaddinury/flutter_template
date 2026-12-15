@@ -26,4 +26,13 @@ abstract class RestClient {
   @Extra({requestAuthKey: RequestAuth.protected})
   @GET(Endpoints.currentUser)
   Future<HttpResponse> currentUser();
+
+  /// Public, offset-paginated. An empty [query] matches every product.
+  @GET(Endpoints.productsSearch)
+  Future<HttpResponse> searchProducts(
+    @Query('q') String query,
+    @Query('limit') int limit,
+    @Query('skip') int skip,
+    @Query('select') String select,
+  );
 }
