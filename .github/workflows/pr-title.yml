@@ -48,4 +48,3 @@ jobs:
             The summary "{subject}" in "{title}" doesn't match CONTRIBUTING.md.
             Start it with a lowercase letter, leave off the full stop, and keep it to 72 characters.
             Example: fix(router): keep the splash gate open after sign-in
-          wip: true
