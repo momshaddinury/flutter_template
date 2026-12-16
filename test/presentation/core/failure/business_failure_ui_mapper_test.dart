@@ -52,9 +52,8 @@ void main() {
 
     test('a server-provided message takes precedence', () {
       expect(
-        map(
-          const BusinessFailure.unreachable(message: 'Maintenance window'),
-        ).message,
+        map(const BusinessFailure.unreachable(message: 'Maintenance window'))
+            .message,
         'Maintenance window',
       );
     });
