@@ -4,9 +4,11 @@
 name: PR title
 
 on:
-  # WHY: pull_request_target runs this workflow from the base branch, so it
-  # also works for PRs from forks. It never checks out the PR's code.
-  pull_request_target:
+  # WHY: GitHub blocks pull_request_target in public repos by default since
+  # 2 Dec 2026, so runs end in startup_failure. pull_request is enough: the
+  # check reads the title from the event payload and needs only a read token,
+  # which fork PRs also get.
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 
 permissions:
