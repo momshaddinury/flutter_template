@@ -23,6 +23,12 @@ A comprehensive, scalable foundation for building maintainable Flutter applicati
 - **Robust Network Layer**: Retrofit + Dio with interceptors and error handling
 - **Production Ready**: Optimized for scalability and maintainability
 
+## Branches
+
+- `template/layered-clean-architecture` is the default branch and the only maintained template.
+- `template/modular-layered-clean-architecture` is a package-per-layer variant. It is frozen as of April 2025 and is not maintained, so it lags behind the default branch.
+- `example/*` branches show worked examples built on the template.
+
 ## Quick Start
 
 ### Prerequisites
