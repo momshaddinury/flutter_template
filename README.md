@@ -2,7 +2,16 @@
 
 **A production-ready Flutter application template built with Clean Architecture principles**
 
+[![CI](https://github.com/momshaddinury/flutter_template/actions/workflows/ci.yml/badge.svg)](https://github.com/momshaddinury/flutter_template/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/momshaddinury/flutter_template)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/momshaddinury/flutter_template?style=flat)](https://github.com/momshaddinury/flutter_template/stargazers)
+![Flutter](https://img.shields.io/badge/Flutter->=3.47.0-blue.svg)
+![Dart](https://img.shields.io/badge/Dart->=3.13.0-blue.svg)
+![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/momshaddinury/flutter_template?utm_source=oss&utm_medium=github&utm_campaign=momshaddinury%2Fflutter_template&labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews)
+
 A comprehensive, scalable foundation for building maintainable Flutter applications. This template provides a well-structured codebase with authentication, navigation, state management, and modern development practices out of the box.
+
+**New here to learn the architecture?** Start with the [layer diagram](#architecture-at-a-glance), then read [docs/architecture.md](docs/architecture.md) and follow the login flow from `login_page.dart` down to `AuthenticationRepositoryImpl`.
 
 ## Key Features
 
@@ -10,14 +19,9 @@ A comprehensive, scalable foundation for building maintainable Flutter applicati
 - **Complete Authentication**: Login, registration, password reset, and remember me functionality
 - **Modern Navigation**: Declarative routing with go_router and deep linking support
 - **Comprehensive Theming**: Light/dark mode with extensible theme system
-- **State Management**: Riverpod with dependency injection and code generation
+- **State Management**: Riverpod 3 with dependency injection and code generation
 - **Robust Network Layer**: Retrofit + Dio with interceptors and error handling
 - **Production Ready**: Optimized for scalability and maintainability
-
-![Flutter](https://img.shields.io/badge/Flutter->=3.38.4-blue.svg)
-![Dart](https://img.shields.io/badge/Dart->=3.10.3-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
-![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/momshaddinury/flutter_template?utm_source=oss&utm_medium=github&utm_campaign=momshaddinury%2Fflutter_template&labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews)
 
 ## Branches
 
@@ -35,28 +39,29 @@ A comprehensive, scalable foundation for building maintainable Flutter applicati
 - **Android Studio** or **VS Code** with Flutter extensions
 - **Git** for version control
 
-### Installation
+### Use this template
 
-1. **Clone the repository**
+1. On GitHub, click **[Use this template](https://github.com/new?template_name=flutter_template&template_owner=momshaddinury)** → **Create a new repository**. This gives you a fresh repository without this project's commit history.
+2. **Clone your new repository**
    ```bash
-   git clone <your-repository-url>
-   cd flutter_template
+   git clone https://github.com/<your-username>/<your-repo>.git
+   cd <your-repo>
    ```
-
-2. **Install dependencies**
+3. **Install dependencies**
    ```bash
    flutter pub get
    ```
-
-3. **Generate code**
+4. **Generate code** (Riverpod providers, Retrofit clients, mappers, assets)
    ```bash
    dart run build_runner build --delete-conflicting-outputs
    ```
-
-4. **Run the application**
+5. **Run the application**
    ```bash
    flutter run
    ```
+6. **Make it yours**: change `name` and `description` in `pubspec.yaml`, the Android `applicationId`, and the iOS bundle identifier.
+
+If you only want to explore the code, a plain `git clone https://github.com/momshaddinury/flutter_template.git` works too.
 
 ### Development Setup
 
@@ -68,6 +73,42 @@ dart run build_runner watch --delete-conflicting-outputs
 ## Architecture Overview
 
 This template implements **Clean Architecture** principles with a layered approach that promotes separation of concerns, testability, and maintainability.
+
+### Architecture at a glance
+
+Dependencies point inward, toward the domain. The domain layer has no Flutter, network or storage imports. The data layer implements the domain's repository interfaces, and the dependency injection in `core/di` wires each implementation to its interface.
+
+```mermaid
+flowchart TB
+    subgraph P["Presentation · lib/src/presentation"]
+        W["Pages & widgets"] --> N["Riverpod notifiers"]
+    end
+    subgraph D["Domain · lib/src/domain"]
+        U["Use cases"] --> R["Repository interfaces"]
+        E["Entities"]
+    end
+    subgraph DA["Data · lib/src/data"]
+        RI["Repository implementations"] --> S["Services: Retrofit/Dio, SharedPreferences, secure storage"]
+        M["Models (DTOs)"]
+    end
+    C["Core · lib/src/core<br/>DI, base classes, logging, localization"]
+
+    N --> U
+    RI -. implements .-> R
+    C -. wires .-> RI
+    C -. provides .-> N
+```
+
+A request flows like this, using login as the example:
+
+```
+LoginPage ──▶ Login notifier ──▶ LoginUseCase ──▶ AuthenticationRepository (interface)
+                                                        ▲
+                                                        │ implemented by
+                                         AuthenticationRepositoryImpl ──▶ RestClient / CacheService / TokenManager
+```
+
+Each step has one job: the page renders state, the notifier holds UI state, the use case holds the business rule, the repository hides where data comes from, and services talk to the outside world.
 
 ### Architecture Layers
 
@@ -209,7 +250,7 @@ flutter_template/
 ### State Management
 - **Riverpod Providers**: Dependency injection and state management
 - **Code Generation**: Automated provider generation
-- **State Notifiers**: Complex state management patterns
+- **Notifiers**: `Notifier` and `AsyncNotifier` classes for complex state
 - **Auto Dispose**: Automatic resource cleanup
 
 ### UI/UX Features
@@ -262,16 +303,18 @@ dart run build_runner watch --delete-conflicting-outputs
 
 ### State Management Best Practices
 
+The template uses Riverpod 3 with code generation. Functional providers take a plain `Ref`, and stateful providers are `Notifier` classes generated from `@riverpod`. The full rules are in [ADR 0001](docs/adr/0001-riverpod-provider-usage.md).
+
 ```dart
-// Use @riverpod annotation for providers
-@riverpod
-UserRepository userRepository(UserRepositoryRef ref) {
+// Functional provider: a dependency, wired in core/di/parts/
+@Riverpod(keepAlive: true)
+UserRepository userRepository(Ref ref) {
   return UserRepositoryImpl(
-    client: ref.read(restClientProvider),
+    remote: ref.watch(restClientServiceProvider),
   );
 }
 
-// Use StateNotifier for complex state
+// Notifier provider: state plus the methods that change it
 @riverpod
 class UserState extends _$UserState {
   @override
@@ -280,6 +323,9 @@ class UserState extends _$UserState {
   void setUser(User user) => state = user;
 }
 ```
+
+- Use `ref.watch` in `build` methods, and `ref.read` only inside callbacks.
+- After an `await` in a notifier method, check `ref.mounted` before setting `state`.
 
 ### Adding New Routes
 
@@ -310,8 +356,7 @@ name: flutter_template
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.10.3
-  flutter: '>=3.38.4'
+  sdk: ^3.13.0
 
 # Code generation configuration
 flutter_gen:
@@ -336,8 +381,9 @@ flutter_gen:
 
 3. **Register in DI system** (if needed)
    ```dart
-   @riverpod
-   NewService newService(NewServiceRef ref) {
+   // lib/src/core/di/parts/services.dart
+   @Riverpod(keepAlive: true)
+   NewService newService(Ref ref) {
      return NewServiceImpl();
    }
    ```
@@ -345,7 +391,11 @@ flutter_gen:
 ## Documentation
 
 ### Available Documentation
+- **[Architecture](docs/architecture.md)**: Layers, responsibilities and how they interact
 - **[Dependency Injection](docs/dependency_injection.md)**: DI system documentation
+- **[Network](docs/network.md)**: Network layer, interceptors and error handling
+- **[Router](docs/router.md)**: Routes and the redirect gate model
+- **[ADR 0001: Riverpod provider usage](docs/adr/0001-riverpod-provider-usage.md)**: Rules for declaring and reading providers
 
 ### Code Documentation
 - **Inline Comments**: Comprehensive code documentation
@@ -365,6 +415,8 @@ test/
 ├── data/
 │   ├── failures/            # Exception classifier
 │   └── services/network/    # Transport, auth, interceptors (+ shared helpers.dart)
+├── presentation/
+│   └── core/                # Failure UI mapping, router gate, shared widgets
 └── integration/             # Live smoke runs, excluded from normal runs
 ```
 
@@ -395,19 +447,20 @@ flutter test --coverage
 ```dart
 // Create custom providers
 @riverpod
-class AppStateNotifier extends _$AppStateNotifier {
+class AppState extends _$AppState {
   @override
-  AppState build() => AppState.initial();
-  
-  void updateState(AppState newState) {
+  AppStateData build() => AppStateData.initial();
+
+  void update(AppStateData newState) {
     state = newState;
   }
 }
 
 // Override for testing
-final container = ProviderContainer(
+final container = ProviderContainer.test(
   overrides: [
-    appStateNotifierProvider.overrideWith(() => MockAppStateNotifier()),
+    appStateProvider.overrideWith(FakeAppState.new),
+    authenticationRepositoryProvider.overrideWithValue(FakeAuthRepository()),
   ],
 );
 ```
@@ -431,30 +484,7 @@ extension CustomTheme on BuildContext {
 
 ## Contributing
 
-We welcome contributions! Please follow these guidelines:
-
-1. **Fork the repository**
-2. **Create a feature branch**
-   ```bash
-   git checkout -b feature/amazing-feature
-   ```
-3. **Make your changes**
-4. **Run tests and ensure code quality**
-   ```bash
-   flutter test
-   flutter analyze
-   ```
-5. **Commit with conventional commits**
-   ```bash
-   git commit -m "feat: add amazing feature"
-   ```
-6. **Push to your fork and create a Pull Request**
-
-### Code Style
-- Follow [Flutter Style Guide](https://flutter.dev/docs/development/tools/formatting)
-- Use provided linting rules
-- Add tests for new features
-- Update documentation
+Contributions are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md) for the branch and commit conventions, the checks to run before you open a pull request, and how reviews work.
 
 ## License
 

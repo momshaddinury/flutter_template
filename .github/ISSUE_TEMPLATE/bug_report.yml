@@ -1,0 +1,90 @@
+name: Bug report
+description: Something in the template is broken or behaves unexpectedly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please search [existing issues](https://github.com/momshaddinury/flutter_template/issues?q=is%3Aissue) first.
+        For questions or help with your own app, use [Discussions](https://github.com/momshaddinury/flutter_template/discussions) instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a fresh clone of `template/layered-clean-architecture` if you can.
+      placeholder: |
+        1. Run `flutter pub get` and `dart run build_runner build --delete-conflicting-outputs`
+        2. Run the app on ...
+        3. Tap ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - Android
+        - iOS
+        - Web
+        - macOS
+        - Windows
+        - Linux
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device or emulator
+      placeholder: e.g. Pixel 8 emulator (API 35), iPhone 16 simulator (iOS 18)
+    validations:
+      required: true
+
+  - type: textarea
+    id: flutter-version
+    attributes:
+      label: Output of `flutter --version`
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: commit
+    attributes:
+      label: Template commit
+      description: The commit or tag of this template your project is based on, if you know it.
+      placeholder: e.g. a1b2c3d
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or stack trace
+      description: Paste any relevant output. It will be formatted as code automatically.
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this has not been reported.
+          required: true
+        - label: I can reproduce this on the latest `template/layered-clean-architecture`.

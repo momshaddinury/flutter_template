@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or help
+    url: https://github.com/momshaddinury/flutter_template/discussions
+    about: Ask how to use the template or get help with your app in Discussions.
+  - name: Contributing guide
+    url: https://github.com/momshaddinury/flutter_template/blob/template/layered-clean-architecture/CONTRIBUTING.md
+    about: Read this before opening an issue or PR.
