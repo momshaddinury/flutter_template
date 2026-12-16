@@ -1,0 +1,53 @@
+# Marks quiet issues and PRs as stale, then closes them if nothing happens.
+# CONTRIBUTING.md: "If a PR goes quiet for 30 days after review comments,
+# it may be closed. You're welcome to reopen it."
+name: Stale
+
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: stale
+  cancel-in-progress: false
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/stale@v11
+        with:
+          stale-pr-label: stale
+          days-before-pr-stale: 30
+          days-before-pr-close: 7
+          stale-pr-message: >-
+            This pull request has had no activity for 30 days. It will be
+            closed in 7 days unless there is new activity. If you're still
+            working on it, push a commit or leave a comment.
+          close-pr-message: >-
+            Closing this pull request after 37 days without activity. You're
+            welcome to reopen it when you pick it up again.
+          exempt-pr-labels: pinned,security,dependencies
+
+          stale-issue-label: stale
+          days-before-issue-stale: 60
+          days-before-issue-close: 14
+          stale-issue-message: >-
+            This issue has had no activity for 60 days. It will be closed in
+            14 days unless there is new activity. Leave a comment if it still
+            matters to you.
+          close-issue-message: >-
+            Closing this issue after 74 days without activity. Comment or
+            reopen it if it's still relevant.
+          close-issue-reason: not_planned
+          exempt-issue-labels: pinned,security,good first issue,help wanted
+
+          exempt-all-milestones: true
+          remove-stale-when-updated: true
+          operations-per-run: 60
