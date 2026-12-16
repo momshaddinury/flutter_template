@@ -1,0 +1,65 @@
+name: Feature request
+description: Propose a new feature, dependency or change to the template's conventions.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This template holds what almost every production app needs. App-specific screens and demo features belong in an `example/*` branch instead.
+        Please agree on the approach here before opening a PR. See [CONTRIBUTING.md](https://github.com/momshaddinury/flutter_template/blob/template/layered-clean-architecture/CONTRIBUTING.md#before-you-start).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem does this solve? Who runs into it?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it work? Include API sketches or examples if helpful.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Architecture / layers
+        - Dependency injection
+        - Networking
+        - Auth
+        - Routing
+        - Theming
+        - Localization
+        - Error handling
+        - Lint rules (flutter_guardian)
+        - Tooling / CI
+        - Docs
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches you thought about, and why you prefer this one.
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact on conventions
+      description: Does this add a dependency, change a layer boundary, or contradict anything in `docs/`? If so, it may need an ADR.
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to open a PR for this once the approach is agreed.
