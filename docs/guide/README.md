@@ -3,8 +3,10 @@
 The rules for this template live in the
 [Flutter Engineering Guide](https://github.com/momshaddinury/flutter-engineering-guide),
 a separate repository. This template is the guide's reference app: it aims to
-follow the rules, and `packages/flutter_guardian` holds lints that check some of
-them. Many rules link back to the code here that shows them.
+follow the rules, and the guide's own lints,
+[flutter_guardian](https://github.com/momshaddinury/flutter-engineering-guide/tree/main/packages/flutter_guardian),
+check some of them. `analysis_options.yaml` loads those lints from the guide's
+repository at a pinned version. Many rules link back to the code here that shows them.
 
 This template follows guide version **v0.1.0**. Read that version's rules:
 [the guide at v0.1.0](https://github.com/momshaddinury/flutter-engineering-guide/tree/v0.1.0/skills/flutter-engineering-guide/references).

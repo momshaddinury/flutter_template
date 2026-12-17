@@ -5,11 +5,7 @@ version: 2
 
 updates:
   - package-ecosystem: pub
-    # WHY: flutter_guardian is a separate package with its own lockfile
-    # and analyzer constraints, so it is updated on its own.
-    directories:
-      - "/"
-      - "/packages/flutter_guardian"
+    directory: "/"
     schedule:
       interval: weekly
       day: monday

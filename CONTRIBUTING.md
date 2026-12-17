@@ -79,7 +79,7 @@ flutter analyze        # includes flutter_guardian architecture rules
 flutter test
 ```
 
-Don't silence a `flutter_guardian` rule to make it pass. If a rule is wrong for your case, say so in the PR and we'll discuss the rule.
+Don't silence a `flutter_guardian` rule to make it pass. If a rule is wrong for your case, say so in the PR and we'll discuss the rule. The lints live in the [Flutter Engineering Guide](https://github.com/momshaddinury/flutter-engineering-guide/tree/main/packages/flutter_guardian), so a change to a lint is a pull request there.
 
 ### 4. Stay up to date by rebasing
 
