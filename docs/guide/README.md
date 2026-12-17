@@ -2,9 +2,9 @@
 
 The rules for this template live in the
 [Flutter Engineering Guide](https://github.com/momshaddinury/flutter-engineering-guide),
-a separate repository. This template is the guide's reference app: it follows
-the rules, and `packages/flutter_guardian` holds the lints that check the ones a
-machine can check. The guide links back to the code here that shows each rule.
+a separate repository. This template is the guide's reference app: it aims to
+follow the rules, and `packages/flutter_guardian` holds lints that check some of
+them. Many rules link back to the code here that shows them.
 
 This template follows guide version **v0.1.0**. Read that version's rules:
 [the guide at v0.1.0](https://github.com/momshaddinury/flutter-engineering-guide/tree/v0.1.0/skills/flutter-engineering-guide/references).
