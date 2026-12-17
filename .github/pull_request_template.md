@@ -32,7 +32,7 @@ Closes #<!-- required, unless it's a small fix like a typo -->
 
 - [ ] I read [CONTRIBUTING.md](https://github.com/momshaddinury/flutter_template/blob/template/layered-clean-architecture/CONTRIBUTING.md) and searched for an existing PR for this change
 - [ ] Branched from `template/layered-clean-architecture` and rebased on it (no merge commits)
-- [ ] `dart format .`, `flutter analyze` and `flutter test` pass
+- [ ] `dart run tool/check.dart` passes
 - [ ] No `flutter_guardian` rule silenced (if one seems wrong, explained below)
 - [ ] Tests added or updated for behaviour changes, or explained below why none are needed
 - [ ] Docs in `docs/` and the README updated if usage changed; a new ADR in `docs/adr/` if a convention changed
