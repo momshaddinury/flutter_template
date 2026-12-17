@@ -8,8 +8,8 @@ follow the rules, and the guide's own lints,
 check some of them. `analysis_options.yaml` loads those lints from the guide's
 repository at a pinned version. Many rules link back to the code here that shows them.
 
-This template follows guide version **v0.1.0**. Read that version's rules:
-[the guide at v0.1.0](https://github.com/momshaddinury/flutter-engineering-guide/tree/v0.1.0/skills/flutter-engineering-guide/references).
+This template follows guide version **v0.4.0**. Read that version's rules:
+[the guide at v0.4.0](https://github.com/momshaddinury/flutter-engineering-guide/tree/v0.4.0/skills/flutter-engineering-guide/references).
 A rule change lands in the guide first. Then a pull request here brings the
 code in line and moves the version above.
 
@@ -18,7 +18,7 @@ code in line and moves the version above.
 Install it as a skill, so an agent can look up a rule by its id:
 
 ```sh
-npx skills add momshaddinury/flutter-engineering-guide@v0.1.0
+npx skills add momshaddinury/flutter-engineering-guide@v0.4.0
 ```
 
 The [guide's README](https://github.com/momshaddinury/flutter-engineering-guide#add-it-to-your-project)

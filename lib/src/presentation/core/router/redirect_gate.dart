@@ -23,7 +23,8 @@ abstract final class RedirectGate {
   }
 
   /// The unauthenticated auth flow: `/login` and everything nested under
-  /// it (registration, the reset-password chain).
+  /// it, so a sign-up or reset-password route added below `/login` is
+  /// allowed without a change here.
   static bool _isAuthFlowPath(String path) =>
       path == Routes.login.path || path.startsWith('${Routes.login.path}/');
 

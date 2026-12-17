@@ -4,19 +4,15 @@
 /// enum means path and name cannot drift, and switches over routes are
 /// exhaustive.
 ///
-/// Top-level routes carry absolute paths (leading `/`). Sub-routes carry
-/// relative segments and nest under their parent in the route tree — their
-/// full location is the joined path (e.g. `/login/registration`).
+/// Top-level routes carry absolute paths (leading `/`). A sub-route
+/// carries a relative segment and nests under its parent in the route
+/// tree, so its full location is the joined path: a `registration`
+/// segment under [login] is reached at `/login/registration`.
 enum Routes {
   splash('/splash'),
   onboarding('/onboarding'),
 
   login('/login'),
-  registration('registration'),
-  resetPassword('reset-password'),
-  emailVerification('email-verification'),
-  createNewPassword('create-new-password'),
-  resetPasswordSuccess('reset-password-success'),
 
   home('/home'),
   profile('/profile');

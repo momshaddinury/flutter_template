@@ -9,16 +9,16 @@
 ![Dart](https://img.shields.io/badge/Dart->=3.13.0-blue.svg)
 ![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/momshaddinury/flutter_template?utm_source=oss&utm_medium=github&utm_campaign=momshaddinury%2Fflutter_template&labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews)
 
-A comprehensive, scalable foundation for building maintainable Flutter applications. This template provides a well-structured codebase with authentication, navigation, state management, and modern development practices out of the box.
+A comprehensive, scalable foundation for building maintainable Flutter applications. This template provides a well-structured codebase with session handling, navigation, state management, and modern development practices out of the box.
 
 **New here to learn the architecture?** Start with the [layer diagram](#architecture-at-a-glance), then read [docs/architecture.md](docs/architecture.md) and follow the login flow from `login_page.dart` down to `AuthenticationRepositoryImpl`.
 
-**The rules behind the code** are in the [Flutter Engineering Guide](https://github.com/momshaddinury/flutter-engineering-guide): 101 rules with reasons and samples, for people and coding agents. This template is its reference app. See [docs/guide/](docs/guide/README.md) for the version it follows.
+**The rules behind the code** are in the [Flutter Engineering Guide](https://github.com/momshaddinury/flutter-engineering-guide): rules with reasons and samples, for people and coding agents. This template is its reference app. See [docs/guide/](docs/guide/README.md) for the version it follows.
 
 ## Key Features
 
 - **Clean Architecture**: Layered architecture with clear separation of concerns
-- **Complete Authentication**: Login, registration, password reset, and remember me functionality
+- **Session Handling**: Login, remember me, logout, secure token storage and automatic token refresh
 - **Modern Navigation**: Declarative routing with go_router and deep linking support
 - **Comprehensive Theming**: Light/dark mode with extensible theme system
 - **State Management**: Riverpod 3 with dependency injection and code generation
@@ -134,9 +134,9 @@ lib/src/
 - **Validation Contracts**: Centralized validators for form fields (email, password, required fields, length constraints) — fully localized
 
 #### Domain Layer
-- **Entities**: Core business objects (User, Login, SignUp)
+- **Entities**: Core business objects
 - **Repositories**: Abstract interfaces for data operations
-- **Use Cases**: Business logic implementation (Login, Register, Logout)
+- **Use Cases**: One class per request (Login, Logout, RestoreSession)
 
 #### Data Layer
 - **Models**: Data transfer objects with serialization
@@ -193,7 +193,7 @@ flutter_template/
 │   │       │   ├── theme/      # Theme system
 │   │       │   └── widgets/    # Reusable widgets
 │   │       └── features/       # Feature-specific UI
-│   │           ├── authentication/ # Login, register, etc.
+│   │           ├── authentication/ # Login
 │   │           ├── home/       # Home screen
 │   │           ├── profile/    # User profile
 │   │           └── onboarding/ # App onboarding
@@ -236,9 +236,7 @@ flutter_template/
 ## Features Implementation
 
 ### Authentication System
-- **Login**: Email/password authentication with validation
-- **Registration**: User signup with form validation
-- **Password Reset**: Complete forgot password flow
+- **Login**: Works against the [DummyJSON](https://dummyjson.com/docs/auth) demo backend
 - **Remember Me**: Opting in keeps the stored tokens across restarts; opting out clears them on the next launch
 - **Logout**: Secure session termination
 - **Token Management**: Automatic token refresh and storage

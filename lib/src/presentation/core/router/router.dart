@@ -3,12 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/extensions/riverpod_extensions.dart';
-import '../../features/authentication/forgot_password/view/create_new_password_page.dart';
-import '../../features/authentication/forgot_password/view/email_verification_page.dart';
-import '../../features/authentication/forgot_password/view/reset_password_page.dart';
-import '../../features/authentication/forgot_password/view/reset_password_success_page.dart';
 import '../../features/authentication/login/view/login_page.dart';
-import '../../features/authentication/registration/view/registration_page.dart';
 import '../../features/home/view/home_page.dart';
 import '../../features/onboarding/view/onboarding_page.dart';
 import '../../features/profile/view/profile_page.dart';

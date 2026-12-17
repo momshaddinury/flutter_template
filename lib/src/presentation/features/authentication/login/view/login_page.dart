@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/extensions/localization.dart';
 import '../../../../../core/extensions/validation.dart';
 import '../../../../../core/utiliity/validation/validation.dart';
 import '../../../../../domain/failures/business_failure.dart';
 import '../../../../core/failure/business_failure_ui_mapper.dart';
-import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/loading_indicator.dart';
-import '../../../../core/widgets/text/link_text.dart';
 import '../../../../core/widgets/text/typography.dart';
 import '../../../../features/authentication/login/riverpod/login_provider.dart';
 import '../widgets/language_switcher.dart';
@@ -113,13 +110,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 child: state.isLoading
                     ? const LoadingIndicator()
                     : Text(context.locale.login),
-              ),
-              LinkText(
-                text: context.locale.dontHaveAccount,
-                linkText: context.locale.signUp,
-                onTap: () {
-                  context.pushNamed(Routes.registration.name);
-                },
               ),
             ],
           ),
