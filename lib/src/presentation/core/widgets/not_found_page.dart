@@ -9,8 +9,8 @@ import '../theme/theme.dart';
 /// `errorBuilder` destination for unmatched routes. The button targets
 /// [Routes.home]; an unauthenticated user is redirected to login by the
 /// gate.
-class NotFoundScreen extends StatelessWidget {
-  const NotFoundScreen({required this.uri, super.key});
+class NotFoundPage extends StatelessWidget {
+  const NotFoundPage({required this.uri, super.key});
 
   final Uri uri;
 

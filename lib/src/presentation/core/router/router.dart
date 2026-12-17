@@ -15,7 +15,7 @@ import '../../features/profile/view/profile_page.dart';
 import '../../features/splash/view/splash_page.dart';
 import '../widgets/startup/startup_widget.dart';
 import '../widgets/navigation_shell.dart';
-import '../widgets/not_found_screen.dart';
+import '../widgets/not_found_page.dart';
 import 'redirect_gate.dart';
 import 'router_state/router_state_provider.dart';
 import 'routes.dart';
@@ -38,7 +38,7 @@ GoRouter goRouter(Ref ref) {
     initialLocation: Routes.splash.path,
     redirect: (context, state) =>
         RedirectGate.redirect(state.uri.path, ref.read(routerStateProvider)),
-    errorBuilder: (context, state) => NotFoundScreen(uri: state.uri),
+    errorBuilder: (context, state) => NotFoundPage(uri: state.uri),
     routes: [
       ..._onboardingRoutes(ref),
       ..._authenticationRoutes(ref),

@@ -13,6 +13,8 @@ A comprehensive, scalable foundation for building maintainable Flutter applicati
 
 **New here to learn the architecture?** Start with the [layer diagram](#architecture-at-a-glance), then read [docs/architecture.md](docs/architecture.md) and follow the login flow from `login_page.dart` down to `AuthenticationRepositoryImpl`.
 
+**The rules behind the code** are in the [Flutter Engineering Guide](https://github.com/momshaddinury/flutter-engineering-guide): 101 rules with reasons and samples, for people and coding agents. This template is its reference app. See [docs/guide/](docs/guide/README.md) for the version it follows.
+
 ## Key Features
 
 - **Clean Architecture**: Layered architecture with clear separation of concerns
@@ -167,6 +169,7 @@ flutter_template/
 ├── docs/                    # Project documentation
 │   ├── architecture.md         # Architecture documentation
 │   ├── dependency_injection.md # DI system documentation
+│   ├── guide/                  # Link to the engineering guide, lessons
 │   ├── network.md              # Network layer guide
 │   └── router.md               # Routing and gate model guide
 ├── lib/

@@ -33,7 +33,7 @@ Session status derives from the stored refresh token — see the session lifecyc
 | `login` | — | `/login` and every route nested under it | → `/login` |
 | `home` (authenticated) | — | all app routes | auth flow, splash, onboarding, `/` → `/home` |
 
-The function is pure — no `Ref`, no `BuildContext` — and idempotent: it never returns the path already being visited, which is what prevents redirect loops. A path no gate handles and no route matches lands on `NotFoundScreen` via the router's `errorBuilder`.
+The function is pure — no `Ref`, no `BuildContext` — and idempotent: it never returns the path already being visited, which is what prevents redirect loops. A path no gate handles and no route matches lands on `NotFoundPage` via the router's `errorBuilder`.
 
 ## Adding a route
 
