@@ -25,7 +25,7 @@ class LoginPage extends ConsumerStatefulWidget {
 
 class _LoginPageState extends ConsumerState<LoginPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final emailController = TextEditingController();
+  final usernameController = TextEditingController();
   final passwordController = TextEditingController();
   final shouldRemember = ValueNotifier<bool>(false);
 
@@ -58,7 +58,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   @override
   void dispose() {
-    emailController.dispose();
+    usernameController.dispose();
     passwordController.dispose();
     super.dispose();
   }
@@ -68,7 +68,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       ref
           .read(loginProvider.notifier)
           .login(
-            email: emailController.text,
+            username: usernameController.text,
             password: passwordController.text,
             shouldRemember: shouldRemember.value,
           );
@@ -99,7 +99,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               Form(
                 key: _formKey,
                 child: _LoginForm(
-                  emailController: emailController,
+                  usernameController: usernameController,
                   passwordController: passwordController,
                   shouldRemember: shouldRemember,
                 ),

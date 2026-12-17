@@ -32,7 +32,7 @@
     "logout": "تسجيل الخروج",
     "getStarted": "ابدأ",
     "rememberMe": "تذكرني",
-    "email": "البريد الإلكتروني",
+    "username": "اسم المستخدم",
     "password": "كلمة المرور",
     "learnFlutterTitle": "تعلم Flutter مع دروس شاملة.",
     "learnFlutterSubtitle": "دليل خطوة بخطوة لبناء تطبيقات Flutter.",

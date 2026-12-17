@@ -14,7 +14,7 @@ Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT
 
 The template holds what almost every production app needs: architecture, DI, networking, auth, routing, theming, localization, error handling, and the lint rules that protect them.
 
-App-specific screens and demo features don't belong in the template. A screen is added only together with the provider, use case and repository behind it, and their tests, so that every screen here is a complete example to copy. If you're unsure, ask in the issue.
+App-specific screens and demo features don't belong in the template. A screen is added only together with the provider, use case and repository behind it, and their tests, so that every screen here is a complete example to copy. Login and profile are the two reference features: keep them complete, and change their tests with them. If you're unsure, ask in the issue.
 
 ## Setup
 

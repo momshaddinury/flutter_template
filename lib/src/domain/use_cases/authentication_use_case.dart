@@ -1,6 +1,5 @@
 import '../../core/base/result.dart';
 import '../../core/base/unit.dart';
-import '../entities/login_entity.dart';
 import '../failures/business_failure.dart';
 import '../repositories/authentication_repository.dart';
 
@@ -9,15 +8,15 @@ final class LoginUseCase {
 
   final AuthenticationRepository repository;
 
-  Future<Result<LoginResponseEntity, BusinessFailure>> call({
-    required String email,
+  Future<Result<Unit, BusinessFailure>> call({
+    required String username,
     required String password,
-    bool? shouldRemember,
+    required bool shouldRemember,
   }) async {
     return repository.login(
-      username: email,
+      username: username,
       password: password,
-      shouldRemember: shouldRemember ?? false,
+      shouldRemember: shouldRemember,
     );
   }
 }

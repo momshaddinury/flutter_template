@@ -1,10 +1,8 @@
 import '../../core/base/result.dart';
 import '../../core/base/unit.dart';
-import '../../domain/entities/login_entity.dart';
 import '../../domain/failures/business_failure.dart';
 import '../../domain/repositories/authentication_repository.dart';
 import '../base/repository.dart';
-import '../mappers/login_mapper.dart';
 import '../models/login_model.dart';
 import '../services/cache/cache_service.dart';
 import '../services/network/auth/token_manager.dart';
@@ -23,16 +21,14 @@ final class AuthenticationRepositoryImpl extends Repository
   final CacheService local;
   final TokenManager tokens;
 
-  static const _loginMapper = LoginMapper();
-
   /// A failed session write clears the just-persisted tokens and
   /// rethrows — orphaned tokens in the keystore must not outlive a login
   /// the caller saw fail.
   @override
-  Future<Result<LoginResponseEntity, BusinessFailure>> login({
+  Future<Result<Unit, BusinessFailure>> login({
     required String username,
     required String password,
-    bool shouldRemember = false,
+    required bool shouldRemember,
   }) async {
     return asyncGuard(() async {
       final request = LoginRequestModel(username: username, password: password);
@@ -54,7 +50,7 @@ final class AuthenticationRepositoryImpl extends Repository
         }
       }
 
-      return _loginMapper.toEntity(model);
+      return Unit.value;
     });
   }
 

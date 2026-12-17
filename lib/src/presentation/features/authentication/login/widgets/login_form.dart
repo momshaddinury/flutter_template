@@ -2,12 +2,12 @@ part of '../view/login_page.dart';
 
 class _LoginForm extends StatefulWidget {
   const _LoginForm({
-    required this.emailController,
+    required this.usernameController,
     required this.passwordController,
     required this.shouldRemember,
   });
 
-  final TextEditingController emailController;
+  final TextEditingController usernameController;
   final TextEditingController passwordController;
   final ValueNotifier<bool> shouldRemember;
 
@@ -27,8 +27,8 @@ class _LoginFormState extends State<_LoginForm> {
     return Column(
       children: [
         TextFormField(
-          controller: widget.emailController,
-          decoration: InputDecoration(hintText: context.locale.email),
+          controller: widget.usernameController,
+          decoration: InputDecoration(hintText: context.locale.username),
           validator: context.validator.apply([RequiredValidation()]),
         ),
         Gap(context.dimensions.space.s16),
@@ -46,10 +46,7 @@ class _LoginFormState extends State<_LoginForm> {
               ),
             ),
           ),
-          validator: context.validator.apply([
-            RequiredValidation(),
-            PasswordValidation(minLength: 6),
-          ]),
+          validator: context.validator.apply([RequiredValidation()]),
         ),
         _FormFooter(shouldRemember: widget.shouldRemember),
       ],

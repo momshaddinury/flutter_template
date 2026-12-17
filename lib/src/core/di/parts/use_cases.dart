@@ -39,3 +39,8 @@ RestoreSessionUseCase restoreSessionUseCase(Ref ref) {
 MarkOnboardingCompletedUseCase markOnboardingCompletedUseCase(Ref ref) {
   return MarkOnboardingCompletedUseCase(ref.watch(routerRepositoryProvider));
 }
+
+@riverpod
+GetProfileUseCase getProfileUseCase(Ref ref) {
+  return GetProfileUseCase(ref.watch(profileRepositoryProvider));
+}
