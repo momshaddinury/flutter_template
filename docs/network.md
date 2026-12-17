@@ -55,6 +55,8 @@ On a 401 whose request went out carrying a token, `RefreshRetryInterceptor` refr
 - **Anonymous 401s propagate untouched.** A guest hitting a members-only endpoint is a server signal, not a refresh trigger.
 - **One-shot bodies (`FormData`) are not replayed** — the upload must be re-initiated by the caller.
 - **Refresh failure ≠ logout.** Only an auth-definitive outcome — the server rejecting the refresh token (400/401/403), a malformed success response, or no refresh token at all — clears stored tokens. A timeout, connection error, or 5xx keeps them: a network blip or a refresh-endpoint outage must not log the user out.
+- **A failed refresh says why the request failed.** When the session is over, the request fails with its original 401, which the UI maps to "Sign in again". When the refresh failed for a passing reason, the request fails with that reason (timeout, no connection, 5xx) instead, so the UI offers a retry rather than a sign-in the user does not need.
+- **A refresh belongs to the session it started in.** `persist` and `clear` each start a new session. A refresh still waiting on the network when the user logs out, or logs in again, is abandoned: its reply cannot write the old tokens back, and a late rejection cannot clear the new ones.
 
 The wire contract is the one backend-specific piece: a `POST` to `Endpoints.refreshToken` (`/auth/refresh`) with `{"refreshToken": …}` in the body, response parsed for `accessToken` (required) and `refreshToken` (optional rotation). All of it lives in `TokenManager._performRefresh` — the single method to adapt when your backend differs.
 
@@ -62,7 +64,7 @@ Session lifecycle from the app side: `tokens.persist(...)` after login, `tokens.
 
 ## Logging and redaction
 
-The default logger is `pretty_dio_logger`, gated to debug builds and configured without request headers, so the bearer token never prints. Its package defaults do print response bodies — including the tokens in login and refresh responses — which suits local debugging but not a shared log sink.
+The default logger is `pretty_dio_logger`, gated to debug builds and configured without request headers, so the bearer token never prints. Its package defaults do print response bodies — including the tokens in login and refresh responses, and personal data such as the name and email in the profile response — which suits local debugging but not a shared log sink.
 
 The pipeline itself guarantees nothing here: whatever interceptor you pass as `DioBuilder`'s `logger` sees the real request, bearer token included, and owns its release gate and redaction. Two alternatives ship with the template: `DebugLoggerInterceptor`, the strict option (no bodies, no header values, debug-only — for compliance-sensitive work or shared sinks), and `null`, which disables request logging entirely.
 

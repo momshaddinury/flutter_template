@@ -143,38 +143,68 @@ void main() {
       expect(spy.callsTo(testRefreshPath), 0);
     });
 
-    test(
-      'transient refresh failure: tokens kept, original 401 propagates',
-      () async {
-        adapter
-          ..onGet(
-            protectedPath,
-            (request) => request.reply(401, {'message': 'expired'}),
-          )
-          ..onPost(
-            testRefreshPath,
-            (request) => request.reply(500, {'message': 'down'}),
-            data: Matchers.any,
-          );
-
-        await expectLater(
-          transport.get<dynamic>(
-            protectedPath,
-            options: authed(RequestAuth.protected),
-          ),
-          throwsA(
-            isA<DioException>().having(
-              (e) => e.response?.statusCode,
-              'statusCode',
-              401,
-            ),
-          ),
+    test('transient refresh failure: tokens kept, and the request fails with '
+        'the refresh failure so the caller can retry', () async {
+      adapter
+        ..onGet(
+          protectedPath,
+          (request) => request.reply(401, {'message': 'expired'}),
+        )
+        ..onPost(
+          testRefreshPath,
+          (request) => request.reply(500, {'message': 'down'}),
+          data: Matchers.any,
         );
 
-        expect(await tokens.refreshToken, 'r.tok');
-        expect(spy.callsTo(testRefreshPath), 1);
-      },
-    );
+      await expectLater(
+        transport.get<dynamic>(
+          protectedPath,
+          options: authed(RequestAuth.protected),
+        ),
+        throwsA(
+          isA<DioException>()
+              .having((e) => e.response?.statusCode, 'statusCode', 500)
+              .having((e) => e.requestOptions.path, 'path', protectedPath),
+        ),
+      );
+
+      expect(await tokens.refreshToken, 'r.tok');
+      expect(spy.callsTo(testRefreshPath), 1);
+    });
+
+    test('refresh cannot reach the server: tokens kept, and the request fails '
+        'as a connection error', () async {
+      adapter
+        ..onGet(
+          protectedPath,
+          (request) => request.reply(401, {'message': 'expired'}),
+        )
+        ..onPost(
+          testRefreshPath,
+          (request) => request.throws(
+            0,
+            DioException.connectionError(
+              requestOptions: RequestOptions(path: testRefreshPath),
+              reason: 'offline',
+            ),
+          ),
+          data: Matchers.any,
+        );
+
+      await expectLater(
+        transport.get<dynamic>(
+          protectedPath,
+          options: authed(RequestAuth.protected),
+        ),
+        throwsA(
+          isA<DioException>()
+              .having((e) => e.type, 'type', DioExceptionType.connectionError)
+              .having((e) => e.requestOptions.path, 'path', protectedPath),
+        ),
+      );
+
+      expect(await tokens.refreshToken, 'r.tok');
+    });
 
     test(
       'rejected refresh token: tokens cleared, original 401 propagates',
