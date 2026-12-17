@@ -2,10 +2,11 @@
 
 This is the inbox for mistakes worth learning from: review corrections,
 repeated check failures and shipped bugs, whether a person or an agent made
-them. A lesson seen twice becomes a guideline (see
-[How rules grow](README.md#how-rules-grow)).
+them. A lesson seen twice becomes a proposed rule in the
+[Flutter Engineering Guide](https://github.com/momshaddinury/flutter-engineering-guide/issues/new/choose)
+(see [the guide README](README.md#when-you-disagree-with-a-rule-or-find-a-new-one)).
 
-Add an entry at the top of the list. When a lesson becomes a guideline or a
+Add an entry at the top of the list. When a lesson becomes a rule in the guide or a
 check, or turns out to be a one-off, delete the entry in that pull request; the
 pull request history keeps the record.
 
@@ -16,7 +17,7 @@ pull request history keeps the record.
 
 Where: #123 (the PR, issue or commit)
 What happened: one or two sentences.
-Proposed rule: DON'T ... (or "none, one-off")
+Proposed rule: DON'T ... (or the id of an existing rule) (or "none, one-off")
 Seen: 1 (#123)
 ```
 
