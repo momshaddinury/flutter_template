@@ -61,7 +61,16 @@ A comprehensive, scalable foundation for building maintainable Flutter applicati
    ```bash
    flutter run
    ```
-6. **Make it yours**: change `name` and `description` in `pubspec.yaml`, the Android `applicationId`, and the iOS bundle identifier.
+6. **Make it yours**: rename the Dart package, the Android application id, the iOS bundle id and the name under the app icon in one step.
+   ```bash
+   dart run tool/setup.dart --name shop_app --org com.example --display-name "Shop"
+   flutter pub get
+   ```
+   Then change `description` in `pubspec.yaml`, the README and the LICENSE by hand.
+7. **Check everything still passes**. This runs what CI runs: the format check, code generation, `dart analyze` and the tests.
+   ```bash
+   dart run tool/check.dart
+   ```
 
 If you only want to explore the code, a plain `git clone https://github.com/momshaddinury/flutter_template.git` works too.
 
@@ -199,6 +208,7 @@ flutter_template/
 │   │           └── onboarding/ # App onboarding
 │   └── main.dart               # Application entry point
 ├── test/                    # Test files
+├── tool/                    # setup.dart (rename the app), check.dart (run CI's checks)
 ├── pubspec.yaml             # Dependencies and configuration
 └── README.md                # This file
 ```
@@ -435,6 +445,7 @@ test/
 ├── presentation/
 │   ├── core/                # Failure UI mapping, router gate, shared widgets
 │   └── features/            # Provider states: loading, data and error
+├── tool/                    # The setup script, on a scratch project
 └── integration/             # Live smoke runs, excluded from normal runs
 ```
 
