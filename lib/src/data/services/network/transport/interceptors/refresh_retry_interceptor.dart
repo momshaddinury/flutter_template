@@ -25,9 +25,14 @@ import '../../request_auth.dart';
 ///   raced a refresh that has since completed) replays directly without a
 ///   second refresh — one rotation per expiry, even across concurrent
 ///   requests whose 401s arrive after the shared refresh resolved.
-/// - A failed refresh propagates the original 401. [TokenManager] decides
-///   what a failure means for the stored tokens: cleared when the server
-///   rejected the refresh token, kept when the failure was transient.
+/// - A failed refresh fails the request, and the error says why.
+///   [TokenManager] decides what the failure means for the stored tokens.
+///   When the session is over (the server rejected the refresh token, or
+///   the session ended meanwhile) the original 401 propagates, so the UI
+///   asks the user to sign in again. When the refresh failed for a
+///   passing reason (timeout, no connection, 5xx) the tokens are kept and
+///   the request fails with that reason instead, so the UI offers a retry
+///   rather than a sign-in the user does not need.
 ///
 /// This is a plain [Interceptor], not a [QueuedInterceptor]: the replay
 /// re-enters this same interceptor's chain, which would deadlock a queued
@@ -51,10 +56,23 @@ class RefreshRetryInterceptor extends Interceptor {
 
     if (await _tokenIsStale(err.requestOptions)) return _replay(err, handler);
 
-    final refreshed = await _refresh();
-    if (!refreshed) return handler.next(err);
+    final refreshError = await _refresh();
+    if (refreshError == null) return _replay(err, handler);
 
-    return _replay(err, handler);
+    if (refreshError is DioException && !_tokens.endsSession(refreshError)) {
+      return handler.next(
+        DioException(
+          requestOptions: err.requestOptions,
+          response: refreshError.response,
+          type: refreshError.type,
+          error: refreshError.error,
+          stackTrace: refreshError.stackTrace,
+          message: refreshError.message,
+        ),
+      );
+    }
+
+    return handler.next(err);
   }
 
   Future<bool> _tokenIsStale(RequestOptions options) async {
@@ -86,13 +104,14 @@ class RefreshRetryInterceptor extends Interceptor {
         options.data is! FormData;
   }
 
-  Future<bool> _refresh() async {
+  /// Returns what the refresh failed with, or null when it succeeded.
+  Future<Object?> _refresh() async {
     try {
       await _tokens.refresh();
 
-      return true;
-    } catch (_) {
-      return false;
+      return null;
+    } catch (error) {
+      return error;
     }
   }
 }

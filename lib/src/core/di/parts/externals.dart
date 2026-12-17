@@ -29,8 +29,9 @@ CrashReporter crashReporter(Ref ref) => const LoggingCrashReporter();
 ///   only and configured to omit request headers (the pipeline hands the
 ///   logger the real request, bearer token included). Its package
 ///   defaults still print response bodies, which include the tokens in
-///   login and refresh responses — acceptable for local debugging, not
-///   for a shared log sink. Alternatives: [DebugLoggerInterceptor], the
+///   login and refresh responses and personal data such as the profile's
+///   name and email — acceptable for local debugging, not for a shared
+///   log sink. Alternatives: [DebugLoggerInterceptor], the
 ///   template's strict option (no bodies, no header values, redaction
 ///   built in); any other logging [Interceptor] (talker, a custom one —
 ///   supply your own release gate and redaction); or `null` to disable

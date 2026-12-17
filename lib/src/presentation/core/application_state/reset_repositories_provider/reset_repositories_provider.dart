@@ -25,7 +25,10 @@ class ResetRepositories extends _$ResetRepositories {
   /// injection container.
   void call() {
     ref.container.getAllProviderElements().forEach((element) {
-      if (element.provider.name!.contains('Repository')) {
+      // A provider can have no name (an overridden one does not), and
+      // an unnamed provider is not one of the DI repositories.
+      final name = element.provider.name;
+      if (name != null && name.contains('Repository')) {
         ref.invalidate(element.provider);
       }
     });

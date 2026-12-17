@@ -4,7 +4,7 @@ import 'package:gap/gap.dart';
 
 import '../../../core/extensions/localization.dart';
 import '../../../domain/failures/business_failure.dart';
-import '../application_state/session_status_provider/session_status_provider.dart';
+import '../application_state/logout_provider/logout_provider.dart';
 import '../failure/business_failure_ui_mapper.dart';
 import '../theme/theme.dart';
 
@@ -18,8 +18,12 @@ import '../theme/theme.dart';
 /// ```
 ///
 /// The retry button appears only when the mapped action is retry and
-/// [onRetry] is provided. Snackbar-shaped call sites do not use this
-/// widget; they read `BusinessFailureUIMapper.map(...).message` directly.
+/// [onRetry] is provided. The sign-in button logs out: the server can
+/// refuse a request while a refresh token is still stored, and only
+/// removing the stored session moves the router to the login screen.
+///
+/// Snackbar-shaped call sites do not use this widget; they read
+/// `BusinessFailureUIMapper.map(...).message` directly.
 class FailureView extends ConsumerWidget {
   const FailureView({required this.error, this.onRetry, super.key});
 
@@ -56,7 +60,7 @@ class FailureView extends ConsumerWidget {
               child: Text(context.locale.retry),
             ),
             .reauthenticate => FilledButton(
-              onPressed: () => ref.invalidate(sessionStatusProvider),
+              onPressed: () => ref.read(logoutProvider.notifier).call(),
               child: Text(context.locale.signInAgain),
             ),
             _ => const SizedBox.shrink(),

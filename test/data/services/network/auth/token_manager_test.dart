@@ -316,6 +316,118 @@ void main() {
       );
     });
 
+    group('a refresh that outlives its session', () {
+      const pause = Duration(milliseconds: 10);
+      const replyDelay = Duration(milliseconds: 40);
+
+      test('logout during a refresh: the reply does not bring the tokens '
+          'back', () async {
+        final manager = build(
+          initial: {TokenKey.access: 'a.tok', TokenKey.refresh: 'r.tok'},
+        );
+        adapter.onPost(
+          testRefreshPath,
+          (request) => request.reply(200, {
+            'accessToken': 'old.a',
+            'refreshToken': 'old.r',
+          }, delay: replyDelay),
+          data: Matchers.any,
+        );
+
+        final refresh = expectLater(
+          manager.refresh(),
+          throwsA(isA<RefreshSupersededException>()),
+        );
+        await Future<void>.delayed(pause);
+        await manager.clear();
+        await refresh;
+
+        expect(await manager.accessToken, isNull);
+        expect(await manager.refreshToken, isNull);
+        expect(await store.read(TokenKey.access), isNull);
+        expect(await store.read(TokenKey.refresh), isNull);
+      });
+
+      test('a new login during a refresh: the old reply does not replace the '
+          'new tokens', () async {
+        final manager = build(
+          initial: {TokenKey.access: 'a.tok', TokenKey.refresh: 'r.tok'},
+        );
+        adapter.onPost(
+          testRefreshPath,
+          (request) => request.reply(200, {
+            'accessToken': 'old.a',
+            'refreshToken': 'old.r',
+          }, delay: replyDelay),
+          data: Matchers.any,
+        );
+
+        final refresh = expectLater(
+          manager.refresh(),
+          throwsA(isA<RefreshSupersededException>()),
+        );
+        await Future<void>.delayed(pause);
+        await manager.clear();
+        await manager.persist(access: 'next.a', refresh: 'next.r');
+        await refresh;
+
+        expect(await manager.accessToken, 'next.a');
+        expect(await manager.refreshToken, 'next.r');
+        expect(await store.read(TokenKey.access), 'next.a');
+        expect(await store.read(TokenKey.refresh), 'next.r');
+      });
+
+      test('a new login during a refresh: a late rejection of the old refresh '
+          'token does not clear the new tokens', () async {
+        final manager = build(
+          initial: {TokenKey.access: 'a.tok', TokenKey.refresh: 'r.tok'},
+        );
+        adapter.onPost(
+          testRefreshPath,
+          (request) =>
+              request.reply(401, {'message': 'invalid'}, delay: replyDelay),
+          data: Matchers.any,
+        );
+
+        final refresh = expectLater(
+          manager.refresh(),
+          throwsA(isA<DioException>()),
+        );
+        await Future<void>.delayed(pause);
+        await manager.persist(access: 'next.a', refresh: 'next.r');
+        await refresh;
+
+        expect(await manager.accessToken, 'next.a');
+        expect(await manager.refreshToken, 'next.r');
+      });
+
+      test('the new session does not wait on the old refresh: it makes its '
+          'own roundtrip', () async {
+        final manager = build(
+          initial: {TokenKey.access: 'a.tok', TokenKey.refresh: 'r.tok'},
+        );
+        adapter.onPost(
+          testRefreshPath,
+          (request) =>
+              request.reply(200, {'accessToken': 'new.a'}, delay: replyDelay),
+          data: Matchers.any,
+        );
+
+        final old = expectLater(
+          manager.refresh(),
+          throwsA(isA<RefreshSupersededException>()),
+        );
+        await Future<void>.delayed(pause);
+        await manager.persist(access: 'next.a', refresh: 'next.r');
+
+        expect(await manager.refresh(), 'new.a');
+        await old;
+
+        expect(spy.callsTo(testRefreshPath), 2);
+        expect(spy.bodies.last, {'refreshToken': 'next.r'});
+      });
+    });
+
     group('clear', () {
       test('empties both memory and the store', () async {
         final manager = build(
