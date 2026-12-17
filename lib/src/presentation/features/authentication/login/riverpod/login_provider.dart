@@ -9,14 +9,14 @@ part 'login_provider.g.dart';
 @riverpod
 class Login extends _$Login {
   @override
-  AsyncValue build() {
+  AsyncValue<void> build() {
     return const AsyncValue.data(null);
   }
 
-  void login({
-    required String email,
+  Future<void> login({
+    required String username,
     required String password,
-    bool? shouldRemember,
+    required bool shouldRemember,
   }) async {
     if (state.isLoading) return;
 
@@ -24,17 +24,20 @@ class Login extends _$Login {
 
     final result = await ref
         .read(loginUseCaseProvider)
-        .call(email: email, password: password, shouldRemember: shouldRemember);
+        .call(
+          username: username,
+          password: password,
+          shouldRemember: shouldRemember,
+        );
 
     if (!ref.mounted) return;
 
-    state = switch (result) {
-      Success() => AsyncValue.data(result),
-      Error(:final error) => AsyncValue.error(error, StackTrace.current),
-    };
-
-    if (state.hasValue && state.value != null) {
-      ref.invalidate(sessionStatusProvider);
+    switch (result) {
+      case Success():
+        state = const AsyncValue.data(null);
+        ref.invalidate(sessionStatusProvider);
+      case Error(:final error):
+        state = AsyncValue.error(error, StackTrace.current);
     }
   }
 }

@@ -32,7 +32,7 @@
     "logout": "লগআউট",
     "getStarted": "শুরু করুন",
     "rememberMe": "আমাকে মনে রাখুন",
-    "email": "ইমেইল",
+    "username": "ব্যবহারকারীর নাম",
     "password": "পাসওয়ার্ড",
     "learnFlutterTitle": "ব্যাপক টিউটোরিয়াল সহ Flutter শিখুন।",
     "learnFlutterSubtitle": "Flutter অ্যাপ তৈরি করার জন্য ধাপে ধাপে গাইড।",

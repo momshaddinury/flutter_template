@@ -1,13 +1,14 @@
 import '../../core/base/result.dart';
 import '../../core/base/unit.dart';
-import '../entities/login_entity.dart';
 import '../failures/business_failure.dart';
 
 abstract interface class AuthenticationRepository {
-  Future<Result<LoginResponseEntity, BusinessFailure>> login({
+  /// Signs the user in and stores the session. With [shouldRemember]
+  /// the session survives a restart; see [restoreSession].
+  Future<Result<Unit, BusinessFailure>> login({
     required String username,
     required String password,
-    bool shouldRemember = false,
+    required bool shouldRemember,
   });
 
   Future<bool> rememberMe({bool? rememberMe});

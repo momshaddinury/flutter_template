@@ -193,9 +193,9 @@ flutter_template/
 │   │       │   ├── theme/      # Theme system
 │   │       │   └── widgets/    # Reusable widgets
 │   │       └── features/       # Feature-specific UI
-│   │           ├── authentication/ # Login
+│   │           ├── authentication/ # Login (reference write)
 │   │           ├── home/       # Home screen
-│   │           ├── profile/    # User profile
+│   │           ├── profile/    # User profile (reference read)
 │   │           └── onboarding/ # App onboarding
 │   └── main.dart               # Application entry point
 ├── test/                    # Test files
@@ -241,6 +241,9 @@ flutter_template/
 - **Logout**: Secure session termination
 - **Token Management**: Automatic token refresh and storage
 
+### Profile
+- **Protected read**: Loads the signed-in user from `/auth/me`, with loading, failure and retry states
+
 ### Navigation & Routing
 - **Declarative Routing**: Type-safe navigation with go_router
 - **Nested Routes**: Complex navigation hierarchies
@@ -275,6 +278,15 @@ dart run build_runner watch --delete-conflicting-outputs
 ```
 
 ### Adding New Features
+
+The template keeps two complete features to copy from, both covered by tests:
+
+| Kind | Feature | Start reading at |
+|------|---------|------------------|
+| A read from a protected endpoint | Profile | `presentation/features/profile/riverpod/profile_provider.dart` |
+| A write that changes app state | Login | `presentation/features/authentication/login/riverpod/login_provider.dart` |
+
+Follow either one down through its use case, repository and service, then build yours the same way:
 
 1. **Create Domain Layer**
    ```dart
@@ -415,9 +427,14 @@ test/
 │   └── di/                  # Dependency-injection defaults
 ├── data/
 │   ├── failures/            # Exception classifier
-│   └── services/network/    # Transport, auth, interceptors (+ shared helpers.dart)
+│   ├── mappers/             # Model to entity mapping
+│   ├── repositories/        # Mapping and failures, against fake services
+│   └── services/            # Transport, auth, interceptors (+ shared fakes)
+├── domain/
+│   └── entities/            # Rules that belong to one entity
 ├── presentation/
-│   └── core/                # Failure UI mapping, router gate, shared widgets
+│   ├── core/                # Failure UI mapping, router gate, shared widgets
+│   └── features/            # Provider states: loading, data and error
 └── integration/             # Live smoke runs, excluded from normal runs
 ```
 
