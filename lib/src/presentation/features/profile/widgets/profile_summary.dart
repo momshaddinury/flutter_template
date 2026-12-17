@@ -13,7 +13,7 @@ class ProfileSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: EdgeInsets.all(context.dimensions.space.s16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
