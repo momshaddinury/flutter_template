@@ -34,11 +34,7 @@ jobs:
           cache: true
 
       - name: Install dependencies
-        run: |
-          flutter pub get
-          # WHY: the root analysis context also covers this package, so
-          # its dependencies must resolve before `dart analyze` runs.
-          (cd packages/flutter_guardian && dart pub get)
+        run: flutter pub get
 
       - name: Check formatting
         run: dart format --output=none --set-exit-if-changed .
@@ -54,7 +50,3 @@ jobs:
 
       - name: Test app
         run: flutter test
-
-      - name: Test flutter_guardian
-        working-directory: packages/flutter_guardian
-        run: dart test

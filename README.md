@@ -155,9 +155,9 @@ lib/src/
 
 
 #### Development Tooling
-*  Custom Linter — flutter_guardian
-*  A standalone custom linter package to enforce naming conventions and structure for dependency injection layers
-*  Validates naming for repositories, services, and use cases
+*  Custom Linter — [flutter_guardian](https://github.com/momshaddinury/flutter-engineering-guide/tree/main/packages/flutter_guardian)
+*  The lints that check the Flutter Engineering Guide's rules: layer imports, feature and service isolation, provider lifetimes, routes, design tokens and naming
+*  Loaded from the guide's repository at a pinned version in `analysis_options.yaml`, so there is no copy to keep in step
 
 ## Project Structure
 

@@ -16,8 +16,15 @@ include: package:flutter_lints/flutter.yaml
 # loader must stay absent: the two systems are mutually exclusive, and a
 # legacy entry silently disables every native plugin.
 plugins:
+  # WHY: the lints ship from the Flutter Engineering Guide's repository
+  # under the guide's version, so a rule and its lint cannot drift apart.
+  # The ref is the guide version this template's lints follow; move it
+  # in the same pull request that brings the code in line.
   flutter_guardian:
-    path: packages/flutter_guardian
+    git:
+      url: https://github.com/momshaddinury/flutter-engineering-guide.git
+      ref: v0.4.0
+      path: packages/flutter_guardian
   riverpod_lint:
     diagnostics:
       # WHY: the template's DI design reads auto-dispose use-case
