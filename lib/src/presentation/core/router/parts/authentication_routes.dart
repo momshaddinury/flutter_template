@@ -8,42 +8,6 @@ List<GoRoute> _authenticationRoutes(Ref ref) {
       pageBuilder: (context, state) {
         return const MaterialPage(child: LoginPage());
       },
-      routes: [
-        GoRoute(
-          path: Routes.registration.path,
-          name: Routes.registration.name,
-          pageBuilder: (context, state) =>
-              const MaterialPage(child: RegistrationPage()),
-        ),
-        GoRoute(
-          path: Routes.resetPassword.path,
-          name: Routes.resetPassword.name,
-          pageBuilder: (context, state) =>
-              const MaterialPage(child: ResetPasswordPage()),
-          routes: [
-            GoRoute(
-              path: Routes.emailVerification.path,
-              name: Routes.emailVerification.name,
-              pageBuilder: (context, state) =>
-                  const MaterialPage(child: EmailVerificationPage()),
-            ),
-            GoRoute(
-              path: Routes.createNewPassword.path,
-              name: Routes.createNewPassword.name,
-              pageBuilder: (context, state) =>
-                  const MaterialPage(child: CreateNewPasswordPage()),
-              routes: [
-                GoRoute(
-                  path: Routes.resetPasswordSuccess.path,
-                  name: Routes.resetPasswordSuccess.name,
-                  pageBuilder: (context, state) =>
-                      const MaterialPage(child: ResetPasswordSuccessPage()),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ],
     ),
   ];
 }

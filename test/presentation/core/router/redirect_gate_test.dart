@@ -37,15 +37,9 @@ void main() {
     group('login gate (unauthenticated)', () {
       test('allows the whole auth flow', () {
         expect(RedirectGate.redirect('/login', Routes.login), isNull);
+        expect(RedirectGate.redirect('/login/sign-up', Routes.login), isNull);
         expect(
-          RedirectGate.redirect('/login/registration', Routes.login),
-          isNull,
-        );
-        expect(
-          RedirectGate.redirect(
-            '/login/reset-password/create-new-password',
-            Routes.login,
-          ),
+          RedirectGate.redirect('/login/sign-up/verify', Routes.login),
           isNull,
         );
       });
@@ -67,10 +61,7 @@ void main() {
 
       test('bounces gate-only routes home', () {
         expect(RedirectGate.redirect('/login', Routes.home), '/home');
-        expect(
-          RedirectGate.redirect('/login/registration', Routes.home),
-          '/home',
-        );
+        expect(RedirectGate.redirect('/login/sign-up', Routes.home), '/home');
         expect(RedirectGate.redirect('/splash', Routes.home), '/home');
         expect(RedirectGate.redirect('/onboarding', Routes.home), '/home');
         expect(RedirectGate.redirect('/', Routes.home), '/home');
