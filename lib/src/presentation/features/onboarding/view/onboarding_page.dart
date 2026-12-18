@@ -7,8 +7,7 @@ import '../../../../core/extensions/localization.dart';
 import '../../../core/application_state/onboarding_status_provider/onboarding_status_provider.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/text/typography.dart';
-
-part '../model/onboarding_model.dart';
+import '../model/onboarding_item.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
@@ -58,7 +57,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage>
                     onPageChanged: (int page) {
                       setState(() => _currentPage = page);
                     },
-                    children: _getOnboardingItems(context).map((item) {
+                    children: onboardingItems(context).map((item) {
                       return Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal: context.dimensions.space.s24,
@@ -87,7 +86,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage>
                 Gap(context.dimensions.space.s24),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: _getOnboardingItems(context).map((item) {
+                  children: onboardingItems(context).map((item) {
                     return Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: context.dimensions.space.s4,

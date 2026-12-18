@@ -1,13 +1,17 @@
-part of '../view/onboarding_page.dart';
+import 'package:flutter/material.dart';
 
-typedef _OnboardingItem = ({
+import '../../../../core/extensions/localization.dart';
+import '../../../core/theme/theme.dart';
+
+/// One page of the onboarding carousel.
+typedef OnboardingItem = ({
   int index,
   String title,
   Widget image,
   List<String> features,
 });
 
-List<_OnboardingItem> _getOnboardingItems(BuildContext context) => [
+List<OnboardingItem> onboardingItems(BuildContext context) => [
   (
     index: 0,
     title: context.locale.learnFlutterTitle,
