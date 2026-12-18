@@ -3,21 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/extensions/riverpod_extensions.dart';
-import '../../features/authentication/login/view/login_page.dart';
-import '../../features/home/view/home_page.dart';
-import '../../features/onboarding/view/onboarding_page.dart';
-import '../../features/profile/view/profile_page.dart';
-import '../../features/splash/view/splash_page.dart';
-import '../widgets/startup/startup_widget.dart';
-import '../widgets/navigation_shell.dart';
 import '../widgets/not_found_page.dart';
 import 'redirect_gate.dart';
 import 'router_state/router_state_provider.dart';
 import 'routes.dart';
+import 'routes/authentication_routes.dart';
+import 'routes/on_boarding_routes.dart';
+import 'routes/shell_routes.dart';
 
-part 'parts/authentication_routes.dart';
-part 'parts/on_boarding_routes.dart';
-part 'parts/shell_routes.dart';
 part 'router.g.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'Root');
@@ -35,9 +28,9 @@ GoRouter goRouter(Ref ref) {
         RedirectGate.redirect(state.uri.path, ref.read(routerStateProvider)),
     errorBuilder: (context, state) => NotFoundPage(uri: state.uri),
     routes: [
-      ..._onboardingRoutes(ref),
-      ..._authenticationRoutes(ref),
-      _shellRoutes(ref),
+      ...onboardingRoutes(ref),
+      ...authenticationRoutes(ref),
+      shellRoutes(ref),
     ],
   );
 }

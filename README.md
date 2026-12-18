@@ -352,7 +352,7 @@ class UserState extends _$UserState {
 
 ### Adding New Routes
 
-Add a member to the `Routes` enum, register it in the matching `parts/<feature>_routes.dart` file, and decide how the gate treats it. The full recipe, the gate model, and the navigation rules are in [docs/router.md](docs/router.md).
+Add a member to the `Routes` enum, register it in the matching `routes/<feature>_routes.dart` file, and decide how the gate treats it. The full recipe, the gate model, and the navigation rules are in [docs/router.md](docs/router.md).
 
 ## Configuration
 

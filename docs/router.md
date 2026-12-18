@@ -38,7 +38,7 @@ The function is pure — no `Ref`, no `BuildContext` — and idempotent: it neve
 ## Adding a route
 
 1. Add a member to the `Routes` enum in `presentation/core/router/routes.dart`. Top-level routes carry an absolute path (leading `/`); sub-routes carry a relative segment and nest under their parent.
-2. Register it in the matching `parts/<feature>_routes.dart` file:
+2. Register it in the matching `routes/<feature>_routes.dart` file:
 
 ```dart
 GoRoute(

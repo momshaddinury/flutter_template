@@ -1,6 +1,13 @@
-part of '../router.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-List<GoRoute> _onboardingRoutes(Ref ref) {
+import '../../../features/onboarding/view/onboarding_page.dart';
+import '../../../features/splash/view/splash_page.dart';
+import '../../widgets/startup/startup_widget.dart';
+import '../routes.dart';
+
+List<GoRoute> onboardingRoutes(Ref ref) {
   return [
     GoRoute(
       path: Routes.splash.path,

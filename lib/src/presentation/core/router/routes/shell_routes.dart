@@ -1,6 +1,13 @@
-part of '../router.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-StatefulShellRoute _shellRoutes(Ref ref) {
+import '../../../features/home/view/home_page.dart';
+import '../../../features/profile/view/profile_page.dart';
+import '../../widgets/navigation_shell.dart';
+import '../routes.dart';
+
+StatefulShellRoute shellRoutes(Ref ref) {
   return StatefulShellRoute.indexedStack(
     builder: (context, state, navigationShell) {
       return NavigationShell(statefulNavigationShell: navigationShell);
