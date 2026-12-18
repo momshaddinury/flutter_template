@@ -1,4 +1,6 @@
-part of '../theme_data.dart';
+import 'package:flutter/material.dart';
+
+import '../theme_extensions/extensions.dart';
 
 const double _pressedOpacity = 0.88;
 
@@ -62,8 +64,8 @@ abstract class _ButtonBase with ThemeExtensions {
 }
 
 /// The main action on a screen: a solid brand fill.
-class _FilledButtonThemeData extends _ButtonBase {
-  _FilledButtonThemeData(super.color);
+class $FilledButtonThemeData extends _ButtonBase {
+  $FilledButtonThemeData(super.color);
 
   FilledButtonThemeData call() {
     return FilledButtonThemeData(
@@ -81,8 +83,8 @@ class _FilledButtonThemeData extends _ButtonBase {
 
 /// The supporting action: a wash of brand, with the label carrying the
 /// colour.
-class _ElevatedButtonThemeData extends _ButtonBase {
-  _ElevatedButtonThemeData(super.color);
+class $ElevatedButtonThemeData extends _ButtonBase {
+  $ElevatedButtonThemeData(super.color);
 
   ElevatedButtonThemeData call() {
     return ElevatedButtonThemeData(
@@ -101,8 +103,8 @@ class _ElevatedButtonThemeData extends _ButtonBase {
 
 /// The quiet action: a neutral stroke on a surface, brand in the label
 /// alone.
-class _OutlinedButtonThemeData extends _ButtonBase {
-  _OutlinedButtonThemeData(super.color);
+class $OutlinedButtonThemeData extends _ButtonBase {
+  $OutlinedButtonThemeData(super.color);
 
   OutlinedButtonThemeData call() {
     return OutlinedButtonThemeData(
@@ -125,8 +127,8 @@ class _OutlinedButtonThemeData extends _ButtonBase {
 }
 
 /// The quietest action: text only, and no forced width.
-class _TextButtonThemeData extends _ButtonBase {
-  _TextButtonThemeData(super.color);
+class $TextButtonThemeData extends _ButtonBase {
+  $TextButtonThemeData(super.color);
 
   TextButtonThemeData call() {
     return TextButtonThemeData(

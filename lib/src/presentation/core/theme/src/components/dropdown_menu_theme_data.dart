@@ -1,7 +1,10 @@
-part of '../theme_data.dart';
+import 'package:flutter/material.dart';
 
-class _DropdownMenuThemeData with ThemeExtensions {
-  _DropdownMenuThemeData(this.color);
+import '../theme_extensions/extensions.dart';
+import 'input_decoration_theme.dart';
+
+class $DropdownMenuThemeData with ThemeExtensions {
+  $DropdownMenuThemeData(this.color);
 
   final ColorExtension color;
 
@@ -10,7 +13,7 @@ class _DropdownMenuThemeData with ThemeExtensions {
       textStyle: textStyle.body.regular.copyWith(
         color: color.text.defaultValue,
       ),
-      inputDecorationTheme: _InputDecorationThemeData(color)(),
+      inputDecorationTheme: $InputDecorationThemeData(color)(),
       menuStyle: MenuStyle(
         backgroundColor: WidgetStatePropertyAll(color.background.surface),
         surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),

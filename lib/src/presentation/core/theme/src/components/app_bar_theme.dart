@@ -1,11 +1,13 @@
-part of '../theme_data.dart';
+import 'package:flutter/material.dart';
+
+import '../theme_extensions/extensions.dart';
 
 /// The title color must stay in the titleTextStyle: AppBar merges
 /// `foregroundColor` only into its *default* title style — a
 /// theme-provided titleTextStyle is used verbatim, so dropping the color
 /// here would render the title colorless, not foreground-colored.
-class _AppBarThemeData with ThemeExtensions {
-  _AppBarThemeData(this.color);
+class $AppBarThemeData with ThemeExtensions {
+  $AppBarThemeData(this.color);
 
   final ColorExtension color;
 

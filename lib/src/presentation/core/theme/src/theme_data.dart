@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
+import 'components/app_bar_theme.dart';
+import 'components/bottom_navigation_bar_theme_data.dart';
+import 'components/button_theme_data.dart';
+import 'components/checkbox_theme.dart';
+import 'components/dropdown_menu_theme_data.dart';
+import 'components/input_decoration_theme.dart';
 import 'theme_extensions/extensions.dart';
-
-part 'part/app_bar_theme.dart';
-part 'part/bottom_navigation_bar_theme_data.dart';
-part 'part/button_theme_data.dart';
-part 'part/checkbox_theme.dart';
-part 'part/dropdown_menu_theme_data.dart';
-part 'part/input_decoration_theme.dart';
 
 /// Assembles a theme from one set of colour bindings.
 ///
@@ -36,15 +35,15 @@ class $ThemeData with ThemeExtensions {
         onError: color.text.onPrimary,
       ),
       scaffoldBackgroundColor: color.background.canvas,
-      appBarTheme: _AppBarThemeData(color)(),
-      bottomNavigationBarTheme: _BottomNavigationBarThemeData(color)(),
-      elevatedButtonTheme: _ElevatedButtonThemeData(color)(),
-      filledButtonTheme: _FilledButtonThemeData(color)(),
-      outlinedButtonTheme: _OutlinedButtonThemeData(color)(),
-      textButtonTheme: _TextButtonThemeData(color)(),
-      checkboxTheme: _CheckboxThemeData(color)(),
-      inputDecorationTheme: _InputDecorationThemeData(color)(),
-      dropdownMenuTheme: _DropdownMenuThemeData(color)(),
+      appBarTheme: $AppBarThemeData(color)(),
+      bottomNavigationBarTheme: $BottomNavigationBarThemeData(color)(),
+      elevatedButtonTheme: $ElevatedButtonThemeData(color)(),
+      filledButtonTheme: $FilledButtonThemeData(color)(),
+      outlinedButtonTheme: $OutlinedButtonThemeData(color)(),
+      textButtonTheme: $TextButtonThemeData(color)(),
+      checkboxTheme: $CheckboxThemeData(color)(),
+      inputDecorationTheme: $InputDecorationThemeData(color)(),
+      dropdownMenuTheme: $DropdownMenuThemeData(color)(),
       iconTheme: IconThemeData(
         color: color.text.muted,
         size: dimensions.size.iconLarge,
