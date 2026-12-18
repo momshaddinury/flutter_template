@@ -321,7 +321,7 @@ Follow either one down through its use case, repository and service, then build 
 
 4. **Register Dependencies**
    ```dart
-   // Add providers in core/di/parts/
+   // Add providers in core/di/providers/
    ```
 
 ### State Management Best Practices
@@ -329,7 +329,7 @@ Follow either one down through its use case, repository and service, then build 
 The template uses Riverpod 3 with code generation. Functional providers take a plain `Ref`, and stateful providers are `Notifier` classes generated from `@riverpod`. The full rules are in [ADR 0001](docs/adr/0001-riverpod-provider-usage.md).
 
 ```dart
-// Functional provider: a dependency, wired in core/di/parts/
+// Functional provider: a dependency, wired in core/di/providers/
 @Riverpod(keepAlive: true)
 UserRepository userRepository(Ref ref) {
   return UserRepositoryImpl(
@@ -404,7 +404,7 @@ flutter_gen:
 
 3. **Register in DI system** (if needed)
    ```dart
-   // lib/src/core/di/parts/services.dart
+   // lib/src/core/di/providers/services.dart
    @Riverpod(keepAlive: true)
    NewService newService(Ref ref) {
      return NewServiceImpl();

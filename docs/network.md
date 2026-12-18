@@ -70,7 +70,7 @@ The pipeline itself guarantees nothing here: whatever interceptor you pass as `D
 
 ## The adaptation points
 
-All are arguments to `DioBuilder` inside the `networkStack` provider in `lib/src/core/di/parts/externals.dart`; edit them there, never in transport code.
+All are arguments to `DioBuilder` inside the `networkStack` provider in `lib/src/core/di/providers/externals.dart`; edit them there, never in transport code.
 
 | Argument | Default | Change to |
 |---|---|---|

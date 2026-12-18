@@ -1,4 +1,21 @@
-part of '../dependency_injection.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../data/services/network/auth/secure_token_store.dart';
+import '../../../data/services/network/auth/token_manager.dart';
+import '../../../data/services/network/auth/token_store.dart';
+import '../../../data/services/network/config/network_config.dart';
+import '../../../data/services/network/config/server_error_parser.dart';
+import '../../../data/services/network/endpoints.dart';
+import '../../../data/services/network/transport/dio_builder.dart';
+import '../../../data/services/network/transport/interceptors/debug_logger_interceptor.dart';
+import '../../base/crash_reporter.dart';
+import 'repositories.dart';
+
+part 'externals.g.dart';
 
 @Riverpod(keepAlive: true)
 Future<SharedPreferences> sharedPreferences(Ref ref) =>
