@@ -36,7 +36,7 @@ dependencies:
   # State management
   flutter_riverpod: ^3.3.2
   # Navigation
-  go_router: ^17.4.0
+  go_router: ^18.2.1
   # Cache & Database
   shared_preferences: ^2.5.5
   flutter_secure_storage: ^11.0.0
