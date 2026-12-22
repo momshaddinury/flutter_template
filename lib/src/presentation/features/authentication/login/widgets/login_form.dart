@@ -1,10 +1,18 @@
-part of '../view/login_page.dart';
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 
-class _LoginForm extends StatefulWidget {
-  const _LoginForm({
+import '../../../../../core/extensions/localization.dart';
+import '../../../../../core/extensions/validation.dart';
+import '../../../../../core/utiliity/validation/validation.dart';
+import '../../../../core/theme/theme.dart';
+import 'login_form_footer.dart';
+
+class LoginForm extends StatefulWidget {
+  const LoginForm({
     required this.usernameController,
     required this.passwordController,
     required this.shouldRemember,
+    super.key,
   });
 
   final TextEditingController usernameController;
@@ -12,10 +20,10 @@ class _LoginForm extends StatefulWidget {
   final ValueNotifier<bool> shouldRemember;
 
   @override
-  State<_LoginForm> createState() => _LoginFormState();
+  State<LoginForm> createState() => _LoginFormState();
 }
 
-class _LoginFormState extends State<_LoginForm> {
+class _LoginFormState extends State<LoginForm> {
   bool _isPasswordVisible = false;
 
   void _togglePasswordVisibility() {
@@ -48,7 +56,7 @@ class _LoginFormState extends State<_LoginForm> {
           ),
           validator: context.validator.apply([RequiredValidation()]),
         ),
-        _FormFooter(shouldRemember: widget.shouldRemember),
+        LoginFormFooter(shouldRemember: widget.shouldRemember),
       ],
     );
   }

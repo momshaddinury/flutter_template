@@ -3,18 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/extensions/localization.dart';
-import '../../../../../core/extensions/validation.dart';
-import '../../../../../core/utiliity/validation/validation.dart';
 import '../../../../../domain/failures/business_failure.dart';
 import '../../../../core/failure/business_failure_ui_mapper.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/loading_indicator.dart';
-import '../../../../core/widgets/text/typography.dart';
 import '../../../../features/authentication/login/riverpod/login_provider.dart';
 import '../widgets/language_switcher.dart';
-
-part '../widgets/login_form.dart';
-part '../widgets/login_form_footer.dart';
+import '../widgets/login_form.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -98,7 +93,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               Gap(context.dimensions.space.s80),
               Form(
                 key: _formKey,
-                child: _LoginForm(
+                child: LoginForm(
                   usernameController: usernameController,
                   passwordController: passwordController,
                   shouldRemember: shouldRemember,

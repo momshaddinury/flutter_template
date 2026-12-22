@@ -1,7 +1,10 @@
-part of '../view/login_page.dart';
+import 'package:flutter/material.dart';
 
-class _FormFooter extends StatelessWidget {
-  const _FormFooter({required this.shouldRemember});
+import '../../../../../core/extensions/localization.dart';
+import '../../../../core/widgets/text/typography.dart';
+
+class LoginFormFooter extends StatelessWidget {
+  const LoginFormFooter({required this.shouldRemember, super.key});
 
   final ValueNotifier<bool> shouldRemember;
 
