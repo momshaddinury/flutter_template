@@ -1,4 +1,17 @@
-part of '../dependency_injection.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../../../data/repositories/authentication_repository_impl.dart';
+import '../../../data/repositories/locale_repository_impl.dart';
+import '../../../data/repositories/profile_repository_impl.dart';
+import '../../../data/repositories/router_repository_impl.dart';
+import '../../../domain/repositories/authentication_repository.dart';
+import '../../../domain/repositories/locale_repository.dart';
+import '../../../domain/repositories/profile_repository.dart';
+import '../../../domain/repositories/router_repository.dart';
+import 'externals.dart';
+import 'services.dart';
+
+part 'repositories.g.dart';
 
 @Riverpod(keepAlive: true)
 AuthenticationRepository authenticationRepository(Ref ref) {

@@ -1,141 +1,82 @@
-# Flutter Template: Dependency Injection Documentation
+# Dependency injection
 
-This project uses **Riverpod** for dependency injection, rather than the injectable/get_it approach I incorrectly described earlier. Let me explain how dependency injection is actually implemented in this project:
-
-## Core Concept
-
-The dependency injection system in this project leverages Riverpod's provider pattern to manage dependencies across the application. This approach offers several advantages:
-- Type safety
-- Dependency tree management
-- Automatic disposal of resources
-- Reactive state management
-- Testability
+The template wires its dependencies with Riverpod providers. There is no service locator: a class receives what it needs through its constructor, and a provider is the one place that says which implementation that is.
 
 ## Structure
 
-The DI folder contains:
-- `dependency_injection.dart` - The central file that imports and organizes all DI components
-- `dependency_injection.g.dart` - Auto-generated code from Riverpod's code generator
-- `parts/` directory - Contains modular provider definitions organized by category:
-  - `externals.dart` - Providers for external packages (Dio, SharedPreferences, etc.)
-  - `services.dart` - Service layer providers
-  - `repository.dart` - Repository layer providers
-  - `data_source.dart` - Data source layer providers (currently empty)
+```
+lib/src/core/di/
+├── dependency_injection.dart   # exports the four files below
+└── providers/
+    ├── externals.dart          # packages and the network stack
+    ├── services.dart           # cache and REST client
+    ├── repositories.dart       # repository implementations
+    └── use_cases.dart          # use cases
+```
 
-## Key Components
-
-### Provider Types
-
-The project uses different Riverpod provider types based on the lifecycle needs:
-
-1. **Provider** - For dependencies that need to be available for the entire app lifecycle
-   ```dart
-   @Riverpod(keepAlive: true)
-   CacheService cacheService(CacheServiceRef ref) { ... }
-   ```
-
-2. **AutoDisposeProvider** - For dependencies that should be disposed when no longer needed
-   ```dart
-   @riverpod
-   RestClient restClient(RestClientRef ref) { ... }
-   ```
-
-3. **FutureProvider** - For async dependencies
-   ```dart
-   @Riverpod(keepAlive: true)
-   Future<SharedPreferences> sharedPreferences(SharedPreferencesRef ref) => 
-       SharedPreferences.getInstance();
-   ```
-
-### Dependency Chain
-
-Dependencies are injected through a chain pattern:
-1. External providers (Dio, SharedPreferences) are created
-2. Service providers consume external providers
-3. Repository providers consume service providers
-4. View models/controllers consume repository providers
-
-## How to Use
-
-### 1. Define a Provider
-
-To create a new provider:
+Each file under `providers/` is an ordinary Dart file with its own imports and its own generated file (`externals.g.dart` and so on). `dependency_injection.dart` only exports them, so the rest of the app imports one file:
 
 ```dart
-// In the appropriate part file (e.g., services.dart)
-@riverpod
-UserService userService(UserServiceRef ref) {
-  return UserServiceImpl(
-    client: ref.read(restClientProvider),
-    cache: ref.read(cacheServiceProvider),
+import '../../core/di/dependency_injection.dart';
+```
+
+## The chain
+
+A provider depends only on the layer below it:
+
+1. `externals.dart`: `SharedPreferences`, the crash reporter, the network stack and the token manager.
+2. `services.dart`: `CacheService` and `RestClient`, built from the externals.
+3. `repositories.dart`: each domain repository interface, bound to its implementation in the data layer.
+4. `use_cases.dart`: each use case, given the repository it needs.
+
+Feature providers in `presentation/` read use cases, never repositories or services.
+
+## Lifetimes
+
+- Externals, services and repositories are `@Riverpod(keepAlive: true)`. They hold connections and caches that must outlive a screen.
+- Use cases are `@riverpod` (auto-dispose). They hold no state, so nothing is lost when one is dropped.
+
+The reasons and the lint settings that go with them are in [ADR 0001](adr/0001-riverpod-provider-usage.md).
+
+## Adding a dependency
+
+Add the provider to the file for its layer:
+
+```dart
+// lib/src/core/di/providers/repositories.dart
+@Riverpod(keepAlive: true)
+OrderRepository orderRepository(Ref ref) {
+  return OrderRepositoryImpl(
+    remote: ref.watch(restClientServiceProvider),
+    crashReporter: ref.watch(crashReporterProvider),
   );
 }
 ```
 
-### 2. Consume a Provider in Another Provider
-
-To use a provider as a dependency in another provider:
-
 ```dart
+// lib/src/core/di/providers/use_cases.dart
 @riverpod
-UserRepository userRepository(UserRepositoryRef ref) {
-  return UserRepositoryImpl(
-    service: ref.read(userServiceProvider),
-  );
+GetOrdersUseCase getOrdersUseCase(Ref ref) {
+  return GetOrdersUseCase(ref.watch(orderRepositoryProvider));
 }
 ```
 
-### 3. Consume a Provider in UI
-
-```dart
-class UserScreen extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final userRepo = ref.watch(userRepositoryProvider);
-    // Use the repository
-  }
-}
-```
-
-### 4. Creating Stateful Providers
-
-For providers that manage state:
-
-```dart
-@riverpod
-class UserState extends _$UserState {
-  @override
-  User? build() => null;
-  
-  void setUser(User user) => state = user;
-  void clearUser() => state = null;
-}
-```
-
-## Regenerating Providers
-
-After adding or modifying providers with the `@riverpod` annotation, regenerate the code:
+Import what the new provider names at the top of that file, then regenerate:
 
 ```bash
-flutter pub run build_runner build --delete-conflicting-outputs
+dart run build_runner build --delete-conflicting-outputs
 ```
 
-## Project-Specific Implementations
+A repository provider must keep `Repository` in its name. Logout resets every provider whose name contains it, so that no data from the last session stays cached.
 
-The project includes several key providers:
+## In tests
 
-1. **SharedPreferences** - For persistent storage
-2. **Dio** - For HTTP requests with interceptors for token management and error handling
-3. **CacheService** - A wrapper around SharedPreferences
-4. **RestClient** - For API communication
-5. **AuthenticationRepository** - For user authentication
+Override the repository and let the real use case run:
 
-## Best Practices
-
-1. **Modularity**: Keep providers organized in appropriate part files
-2. **Scoped Providers**: Use `AutoDisposeProvider` when appropriate to free resources
-3. **Reference Providers**: Use `ref.read()` for one-time access and `ref.watch()` for reactive updates
-4. **Provider Parameters**: Use `@riverpod` with parameters for flexible providers
-5. **Testing**: Mock providers using Riverpod's testing utilities
-
-This approach provides a clean, maintainable dependency injection system that leverages Riverpod's strengths for state management and dependency handling.
+```dart
+final container = ProviderContainer.test(
+  overrides: [
+    profileRepositoryProvider.overrideWithValue(FakeProfileRepository()),
+  ],
+);
+```

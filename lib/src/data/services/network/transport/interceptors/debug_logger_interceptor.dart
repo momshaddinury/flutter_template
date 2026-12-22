@@ -6,7 +6,7 @@ import '../../../../../core/logger/log.dart';
 /// Minimal request/response logger that fires only in debug builds and
 /// never logs the value of sensitive headers or request bodies.
 ///
-/// Not the default — the DI wiring in `core/di/parts/externals.dart`
+/// Not the default — the DI wiring in `core/di/providers/externals.dart`
 /// ships `PrettyDioLogger` for day-to-day debugging. Swap this in as the
 /// `logger` argument there when logs must stay free of bodies and header
 /// values (shared log sinks, screen recordings, compliance-sensitive

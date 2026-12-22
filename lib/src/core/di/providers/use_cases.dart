@@ -1,4 +1,12 @@
-part of '../dependency_injection.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../../../domain/use_cases/authentication_use_case.dart';
+import '../../../domain/use_cases/get_profile_use_case.dart';
+import '../../../domain/use_cases/locale_use_case.dart';
+import '../../../domain/use_cases/router_use_case.dart';
+import 'repositories.dart';
+
+part 'use_cases.g.dart';
 
 @riverpod
 LoginUseCase loginUseCase(Ref ref) {
