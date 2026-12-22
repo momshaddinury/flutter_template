@@ -1,7 +1,9 @@
-part of '../theme_data.dart';
+import 'package:flutter/material.dart';
 
-class _BottomNavigationBarThemeData with ThemeExtensions {
-  _BottomNavigationBarThemeData(this.color);
+import '../theme_extensions/extensions.dart';
+
+class $BottomNavigationBarThemeData with ThemeExtensions {
+  $BottomNavigationBarThemeData(this.color);
 
   final ColorExtension color;
 

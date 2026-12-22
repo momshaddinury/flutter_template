@@ -159,7 +159,7 @@ lib/src/
 - **State Management**: Riverpod providers and notifiers
 - **Theming**: Comprehensive theme system with extensions
 - **Color System**:
-   - `primitive.dart` for base color values
+   - base color values are private to `colors.dart`, so widgets can only reach the semantic tokens
    - integrates Figma semantic tokens into `ThemeExtension`
 
 

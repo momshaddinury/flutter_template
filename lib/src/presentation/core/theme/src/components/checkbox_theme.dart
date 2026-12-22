@@ -1,7 +1,9 @@
-part of '../theme_data.dart';
+import 'package:flutter/material.dart';
 
-class _CheckboxThemeData with ThemeExtensions {
-  _CheckboxThemeData(this.color);
+import '../theme_extensions/extensions.dart';
+
+class $CheckboxThemeData with ThemeExtensions {
+  $CheckboxThemeData(this.color);
 
   final ColorExtension color;
 

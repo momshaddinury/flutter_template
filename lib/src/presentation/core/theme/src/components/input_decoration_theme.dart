@@ -1,4 +1,6 @@
-part of '../theme_data.dart';
+import 'package:flutter/material.dart';
+
+import '../theme_extensions/extensions.dart';
 
 /// The hint, label, and error styles carry fonts only — no colors.
 /// InputDecorator merges the provided style over Material 3's stateful
@@ -7,8 +9,8 @@ part of '../theme_data.dart';
 /// `colorScheme.error` (wired to `status.danger`), and a focused label
 /// reads primary. A color set here would freeze those states; colorless
 /// styles keep the token fonts and the framework's state handling both.
-class _InputDecorationThemeData with ThemeExtensions {
-  _InputDecorationThemeData(this.color);
+class $InputDecorationThemeData with ThemeExtensions {
+  $InputDecorationThemeData(this.color);
 
   final ColorExtension color;
 
