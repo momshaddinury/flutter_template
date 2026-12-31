@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_template/src/domain/entities/profile_entity.dart';
 import 'package:flutter_template/src/presentation/core/theme/theme.dart';
 import 'package:flutter_template/src/presentation/features/profile/widgets/profile_summary.dart';
