@@ -5,7 +5,7 @@
 [![CI](https://github.com/momshaddinury/flutter_template/actions/workflows/ci.yml/badge.svg)](https://github.com/momshaddinury/flutter_template/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/momshaddinury/flutter_template)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/momshaddinury/flutter_template?style=flat)](https://github.com/momshaddinury/flutter_template/stargazers)
-![Flutter](https://img.shields.io/badge/Flutter->=3.50.0-blue.svg)
+![Flutter](https://img.shields.io/badge/Flutter->=3.50.2-blue.svg)
 ![Dart](https://img.shields.io/badge/Dart->=3.14.0-blue.svg)
 ![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/momshaddinury/flutter_template?utm_source=oss&utm_medium=github&utm_campaign=momshaddinury%2Fflutter_template&labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews)
 
@@ -35,7 +35,7 @@ A comprehensive, scalable foundation for building maintainable Flutter applicati
 
 ### Prerequisites
 
-- **Flutter SDK**: >=3.50.0
+- **Flutter SDK**: >=3.50.2
 - **Dart SDK**: >=3.14.0
 - **iOS**: deployment target 15.0 or later
 - **Android Studio** or **VS Code** with Flutter extensions
@@ -219,7 +219,7 @@ flutter_template/
 
 | Technology | Version  | Purpose |
 |------------|----------|---------|
-| **Flutter** | >=3.50.0 | UI framework |
+| **Flutter** | >=3.50.2 | UI framework |
 | **Dart** | >=3.14.0 | Programming language |
 | **Riverpod** | ^3.3.2   | State management & DI |
 | **go_router** | ^18.2.1  | Navigation and routing |
