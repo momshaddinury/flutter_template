@@ -17,7 +17,7 @@ permissions:
 env:
   # WHY: pinned so CI matches the SDK the template is developed on.
   # Bump it in the same PR that moves the project to a new Flutter.
-  FLUTTER_VERSION: 3.47.9
+  FLUTTER_VERSION: 3.50.4
 
 jobs:
   checks:
